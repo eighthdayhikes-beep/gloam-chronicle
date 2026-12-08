@@ -28,7 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "discord.js": "^14.28.1",
     "dotenv": "^18.0.10",
-    "electron": "^45.3.2",
+    "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "opusscript": "^0.0.8",
