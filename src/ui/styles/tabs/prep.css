@@ -1,0 +1,23 @@
+/* Prep: scene list beside the planning editor. Panels and .panel-heading from components.css. */
+.preparation{max-width:none}
+.preparation .detail{margin-top:0}
+.prep-layout{display:grid;grid-template-columns:minmax(225px,1fr) minmax(0,2fr);gap:16px;margin-top:16px;align-items:start}
+.preparation fieldset{border:0;min-width:0;padding:0;margin:0}
+.preparation .panel-heading{flex-wrap:wrap}
+.preparation .panel-heading p{margin:0;font-size:.82rem;color:var(--rl-gold-bright)}
+.preparation label{display:block;color:var(--rl-ink-muted);font-size:.83rem}
+.preparation textarea{display:block;width:100%;resize:vertical;font:inherit;border-radius:6px;padding:11px;margin:8px 0 16px}
+.prep-list ol,.prep-references{padding:0;margin:0;list-style:none}
+.prep-list li+li{margin-top:6px}
+.prep-list li button{display:grid;width:100%;text-align:left;gap:4px;overflow-wrap:anywhere}
+.prep-list small{color:var(--rl-gold-bright)}
+.preparation button[aria-pressed=true]{background:var(--rl-wine-800);border-color:var(--rl-rose)}
+.preparation .prep-check{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.prep-check input{width:16px;height:16px;margin:0;accent-color:var(--rl-rose-dim)}
+.prep-editor h3{font-family:var(--rl-font-read);font-weight:400;font-size:var(--rl-text-xl);margin:20px 0 10px}
+.prep-references li{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.prep-references button{font-size:.82rem;text-align:left;padding:8px 10px}
+@media(max-width:850px){.prep-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* Scene: a sepia lamp-wash over the planning desk (static; the parchment grain is in effects.css) */
+html:is([data-effects="subtle"],[data-effects="full"]) main[data-view="Prep"]{background:radial-gradient(ellipse 70% 420px at 40% 0,rgb(from var(--rl-gold) r g b / .07),transparent 72%) no-repeat}

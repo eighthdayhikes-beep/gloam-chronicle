@@ -1,0 +1,6 @@
+# Python packages for the Bard's local speech-to-text (see voice/README.md).
+faster-whisper>=1.1,<2
+
+# faster-whisper 1.2.1 uses av.open(metadata_errors=...), removed in PyAV 19.
+# Remove this cap after a released faster-whisper with the upstream fix is qualified.
+av>=11,<19

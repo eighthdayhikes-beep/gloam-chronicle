@@ -1,0 +1,101 @@
+/* Design tokens: the single source of colour, type, spacing, radius and elevation.
+   The only sheet that may contain hex literals. Cinzel is bundled locally (no network fonts). */
+/* Cinzel 400/700, woff2 only, from the local Fontsource package (same faces and ranges as its
+   400.css/700.css, minus the .woff fallbacks Electron never needs). */
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:400;
+  src:url(@fontsource/cinzel/files/cinzel-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:400;
+  src:url(@fontsource/cinzel/files/cinzel-latin-400-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:700;
+  src:url(@fontsource/cinzel/files/cinzel-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:700;
+  src:url(@fontsource/cinzel/files/cinzel-latin-700-normal.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* Surfaces */
+  --rl-canvas:#131116;
+  --rl-surface:#211d25;
+  --rl-surface-raised:#302631;
+  --rl-surface-sunken:#17151b;
+  /* Ink */
+  --rl-ink:#f3e7d9;
+  --rl-ink-bright:#fbe9d6;
+  --rl-ink-warm:#efdcc6;
+  --rl-ink-soft:#d9cdc4;
+  --rl-ink-muted:#c2b6be;
+  --rl-ink-dim:#bfaea2;
+  --rl-ink-faint:#9a8c92;
+  /* Blood and wine (actions, selection) */
+  --rl-blood:#8e2b3a;
+  --rl-blood-bright:#c2414f;
+  --rl-blood-mid:#9a3242;
+  --rl-blood-deep:#6e1f2c;
+  --rl-wine-900:#2c1820;
+  --rl-wine-800:#4b2f3a;
+  --rl-wine-700:#5a2230;
+  --rl-wine-600:#824047;
+  --rl-rose:#b47c89;
+  --rl-rose-dim:#a35b63;
+  --rl-rose-bright:#d4716c;
+  /* Gold (labels, ornament, focus) */
+  --rl-gold:#c9a06d;
+  --rl-gold-bright:#e0bc91;
+  --rl-gold-muted:#b8936b;
+  --rl-gold-dim:#9f7b5e;
+  /* Plum ramp (structure) */
+  --rl-plum-950:#0f0d12;
+  --rl-plum-800:#281d28;
+  --rl-plum-700:#2d2328;
+  --rl-plum-600:#412c3c;
+  --rl-plum-500:#655364;
+  --rl-plum-450:#79617b;
+  --rl-plum-400:#8c7589;
+  /* Lines */
+  --rl-border:#473a47;
+  --rl-border-strong:#5a4657;
+  /* Status */
+  --rl-success:#80bb94;
+  --rl-success-bright:#a9d8b4;
+  --rl-success-dim:#4f8a62;
+  --rl-success-line:#3f5a47;
+  --rl-success-deep:#2b4337;
+  --rl-caution:#e6c48f;
+  --rl-amber:#9a7a3c;
+  --rl-amber-line:#7a6440;
+  --rl-amber-deep:#2b2419;
+  --rl-danger:#e59091;
+  --rl-danger-pale:#f3c9ce;
+  --rl-danger-mid:#8a3b45;
+  --rl-danger-deep:#45222a;
+  /* Accents (roll results, fire, cold) */
+  --rl-attack:#deb781;
+  --rl-damage:#eda58f;
+  --rl-critical:#f2aab9;
+  --rl-violet:#cab8e8;
+  --rl-mist:#9fc6d8;
+  --rl-ember:#e0763a;
+  --rl-flame:#ffd9a0;
+  /* Absolutes */
+  --rl-black:#000000;
+  --rl-white:#ffffff;
+  --rl-focus:var(--rl-gold-bright);
+
+  /* Radius */
+  --rl-radius-s:4px;--rl-radius-m:8px;--rl-radius-l:12px;
+  /* Spacing (4px steps) */
+  --rl-space-1:4px;--rl-space-2:8px;--rl-space-3:12px;--rl-space-4:16px;--rl-space-5:20px;--rl-space-6:24px;--rl-space-7:28px;--rl-space-8:32px;
+  /* Elevation */
+  --rl-shadow-1:0 4px 18px rgb(0 0 0 / .09);
+  --rl-shadow-2:0 10px 32px rgb(0 0 0 / .12);
+
+  /* Type */
+  --rl-font-display:'Cinzel',Georgia,serif;
+  --rl-font-body:'Segoe UI',Arial,sans-serif;
+  --rl-font-read:Georgia,'Palatino Linotype',serif;
+  --rl-font-mono:Consolas,monospace;
+  --rl-text-xs:12px;--rl-text-s:13px;--rl-text-m:15px;--rl-text-l:18px;--rl-text-xl:23px;--rl-text-2xl:30px;--rl-text-3xl:40px;
+}

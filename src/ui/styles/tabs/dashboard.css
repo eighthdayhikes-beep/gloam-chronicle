@@ -1,0 +1,81 @@
+/* Dashboard: hero, session summary, metrics, party readiness and journal feed.
+   Panels (.dashboard-panel, .metric) and .panel-heading come from components.css. */
+.gm-dashboard{max-width:none;margin:0}
+
+/* Hero over a wine-dark glow (CSS only; the project ships no illustration) */
+.dashboard-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:24px;align-items:end;
+  min-height:230px;padding:25px 28px;border:1px solid var(--rl-plum-500);border-radius:var(--rl-radius-l);box-shadow:0 16px 55px rgb(from var(--rl-black) r g b / .15);
+  background:linear-gradient(90deg,rgb(from var(--rl-canvas) r g b / .85) 0%,rgb(from var(--rl-surface) r g b / .4) 55%,rgb(from var(--rl-surface) r g b / .09)),
+    radial-gradient(ellipse 60% 120% at 75% 30%,rgb(from var(--rl-wine-800) r g b / .6) 0%,transparent 70%) var(--rl-surface)}
+.dashboard-hero>*{position:relative;z-index:1}
+.dashboard-hero h2{font-size:clamp(32px,3.5vw,46px);line-height:1.02;margin:.14em 0 .26em;max-width:650px;overflow-wrap:anywhere}
+.dashboard-hero p:not(.eyebrow){line-height:1.65;color:var(--rl-ink);max-width:550px;margin:0 0 20px}
+.dashboard-actions{display:flex;flex-wrap:wrap;gap:10px}
+.dashboard-actions button:not(:first-child){background:rgb(from var(--rl-surface) r g b / .92)}
+.dashboard-actions button:not(:first-child):hover:not(:disabled){background:var(--rl-plum-600)}
+
+.session-summary{border:1px solid var(--rl-plum-500);background:rgb(from var(--rl-surface-sunken) r g b / .91);border-radius:var(--rl-radius-l);padding:18px;display:grid;gap:9px;align-content:center}
+.session-summary strong{font-family:var(--rl-font-read);font-size:19px;font-weight:normal}
+.session-summary>span:not(.status-dot){font-size:var(--rl-text-xs);color:var(--rl-ink-muted)}
+.status-dot{display:inline-block;height:9px;width:9px;min-width:9px;border-radius:100%;background:var(--rl-ink-faint);box-shadow:0 0 0 3px var(--rl-plum-700)}
+.status-dot.status-active{background:var(--rl-success);box-shadow:0 0 0 3px var(--rl-success-deep)}
+.status-dot.status-caution{background:var(--rl-caution);box-shadow:0 0 0 3px var(--rl-amber-deep)}
+
+/* Metrics */
+.dashboard-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.metric{padding:14px 17px;display:flex;flex-direction:column;gap:5px;min-width:0;border-top-color:var(--rl-gold-dim)}
+.metric>span{font-size:11px;color:var(--rl-gold-bright);letter-spacing:.05em;text-transform:uppercase}
+.metric strong{font-size:27px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
+.metric .metric-text{font-size:20px;padding:4px 0}
+.metric small{font-size:11px;color:var(--rl-ink-faint)}
+
+/* Panels */
+.dashboard-panels{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.dashboard-panel{padding:19px;min-width:0}
+.dashboard-panel p{color:var(--rl-ink-muted);line-height:1.65}
+
+/* Party readiness roster */
+.roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.roster-member{border:1px solid var(--rl-border);background:var(--rl-surface-sunken);border-radius:var(--rl-radius-m);padding:12px 13px;min-width:0}
+.roster-heading,.roster-facts{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.roster-heading strong{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.roster-heading span,.roster-facts{font-size:11px;color:var(--rl-ink-muted);white-space:nowrap}
+.roster-facts{margin-top:10px}
+.roster-member small{display:block;font-size:10px;color:var(--rl-ink-faint);margin-top:8px}
+.hp-track{height:5px;border-radius:var(--rl-radius-s);background:var(--rl-plum-700);overflow:hidden;margin-top:9px}
+.hp-fill{height:100%;background:var(--rl-success);border-radius:var(--rl-radius-s);transition:width 150ms linear}
+.hp-fill.hp-low{background:var(--rl-danger)}
+.readiness-line{display:flex;align-items:start;gap:13px;padding:11px 0;border-bottom:1px solid var(--rl-border)}
+.readiness-line .status-dot{margin-top:7px}
+.readiness-line strong{font-size:var(--rl-text-s);font-weight:600}
+.readiness-line small{display:block;margin-top:4px;font-size:11px;line-height:1.55;color:var(--rl-ink-muted)}
+.dashboard-wide-action{display:block;margin-top:18px;width:100%;text-align:left;background:var(--rl-surface-raised)}
+
+/* Journal feed */
+.dashboard-feed article{border-top:1px solid var(--rl-border);padding:12px 0}
+.dashboard-feed article:first-child{border-top:none;padding-top:0}
+.dashboard-feed article>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.dashboard-feed strong{font-size:var(--rl-text-s)}
+.dashboard-feed span{font-size:11px;color:var(--rl-ink-faint);white-space:nowrap}
+.dashboard-feed p{margin:6px 0 0;color:var(--rl-ink-muted);font-size:var(--rl-text-s);overflow-wrap:anywhere}
+.dashboard-feed article p{line-height:1.6}
+.dashboard-roll-results{display:flex;flex-wrap:wrap;gap:4px 12px}
+.dashboard-roll-results:empty{display:none}
+.dashboard-feed .dashboard-roll-results span{color:var(--rl-gold-bright);font-size:.75rem}
+.dashboard-roll-results b{color:var(--rl-ink);font-variant-numeric:tabular-nums}
+.dashboard-footer{font-size:11px;color:var(--rl-ink-faint);line-height:1.5;margin-top:16px}
+
+@media(max-width:1200px){.dashboard-panels{grid-template-columns:1fr}.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1050px){.dashboard-hero{grid-template-columns:minmax(0,1fr) 195px}}
+@media(max-width:850px){.dashboard-hero{grid-template-columns:minmax(0,1fr)}.dashboard-hero .session-summary{max-width:260px}}
+@media(max-width:760px){.dashboard-hero{padding:22px;min-height:0}.dashboard-hero h2{font-size:32px}}
+@media(max-width:750px){.dashboard-metrics{gap:9px}.metric{padding:13px}.roster-grid{grid-template-columns:1fr}}
+@media(min-width:1900px){
+  /* party | session readiness | latest journal, activity across the bottom */
+  .dashboard-panels{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}
+  .dashboard-panels>.dashboard-panel:nth-child(1){grid-column:1;grid-row:1 / span 2}
+  .dashboard-panels>.dashboard-panel:nth-child(2){grid-column:2;grid-row:1}
+  .dashboard-panels>.dashboard-panel:nth-child(3){grid-column:3;grid-row:1}
+  .dashboard-panels>.dashboard-panel:nth-child(4){grid-column:2 / span 2;grid-row:2}
+  .roster-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+}

@@ -1,0 +1,37 @@
+# Dependencies and build output
+node_modules/
+voice/node_modules/
+voice/vendor/
+dist/
+release/
+*.tsbuildinfo
+
+# Local secrets and configuration — never commit these
+.env
+.env.*
+!.env.example
+voice/.env
+
+# Personal campaign data, recordings and logs
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.wav
+*.ogg
+*.opus
+*.mp3
+*.log
+v5-preservation/
+backups/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

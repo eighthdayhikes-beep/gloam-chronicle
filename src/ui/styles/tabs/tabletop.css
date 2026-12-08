@@ -1,0 +1,43 @@
+/* Tabletop: the isolated, opt-in embedded Roll20 table and its captured-roll log.
+   The log panel, side-log list, empty view and sign-in caution are shared (components.css). */
+.v5-tabletop-workspace{max-width:none;margin:auto}
+.v5-table-intro{border-color:var(--rl-border-strong);background:linear-gradient(140deg,var(--rl-plum-800),var(--rl-surface) 70%)}
+.v5-table-intro>p{max-width:120ch}
+p.v5-table-status{font-size:13px;color:var(--rl-ink-muted)}
+
+/* Roll20 game URL entry */
+.v5-roll20-link{display:flex;flex-direction:column;gap:7px;max-width:820px;margin:14px 0 10px;font-size:13px;color:var(--rl-gold-bright)}
+.v5-roll20-link input{width:100%;min-height:40px;font-size:13px;letter-spacing:.01em}
+
+/* Blocked sign-in providers and outside navigations */
+.v5-roll20-blocked{border:1px solid var(--rl-amber-line);background:var(--rl-amber-deep);border-radius:7px;padding:10px 14px;margin:10px 0;font-size:13px}
+.v5-roll20-blocked p,.v5-roll20-blocked li{margin:4px 0;font-size:13px;color:var(--rl-caution)}
+.v5-roll20-blocked ul{margin:4px 0 6px 18px;padding:0}
+.v5-roll20-blocked small{color:var(--rl-ink-dim)}
+
+/* The table */
+.v5-roll20-canvas{padding:14px;border-color:var(--rl-border-strong);background:var(--rl-canvas)}
+.v5-roll20-topline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--rl-gold-muted);font-size:10px;letter-spacing:.17em;padding:5px 8px 14px}
+.v5-roll20-stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:stretch}
+.v5-roll20-mount{position:relative;min-height:560px;height:min(70vh,820px);border:1px solid var(--rl-border);border-radius:8px;background:var(--rl-plum-950);overflow:hidden}
+
+/* Captured-roll log beside the table */
+.v5-capture-log{display:flex;flex-direction:column;height:min(70vh,820px);min-height:560px;background:var(--rl-canvas);padding:12px}
+.v5-capture-toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--rl-ink-dim)}
+.v5-capture-toggle input{width:16px;margin:0}
+.v5-capture-log .v5-capture-state{font-size:12px;margin:8px 0 2px;line-height:1.45}
+.v5-capture-state.v5-capture-live{color:var(--rl-success-bright)}
+.v5-capture-live span{color:var(--rl-success)}
+.v5-capture-state.v5-capture-warn{color:var(--rl-caution)}
+.v5-capture-state.v5-capture-idle{color:var(--rl-ink-faint)}
+
+@media(max-width:1100px){.v5-roll20-stage{grid-template-columns:1fr}.v5-capture-log{height:auto;min-height:0;max-height:420px}}
+@media(max-width:880px){.v5-roll20-mount{min-height:420px;height:65vh}}
+/* Large GM screens: a taller live table */
+@media(min-width:1900px){
+  .v5-roll20-mount,.v5-capture-log{height:min(76vh,1100px)}
+  .v5-roll20-stage{grid-template-columns:minmax(0,1fr) 360px}
+}
+
+/* Scene: a faint violet table-light above the table (static; the dice rune is in effects.css) */
+html:is([data-effects="subtle"],[data-effects="full"]) main[data-view="Tabletop"]{background:radial-gradient(ellipse 60% 340px at 55% 0,rgb(from var(--rl-violet) r g b / .06),transparent 72%) no-repeat}

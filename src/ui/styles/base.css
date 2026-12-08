@@ -1,0 +1,28 @@
+/* Base: document, type scale, form defaults, links and the focus ring. Tokens only. */
+:root{color-scheme:dark;font-family:var(--rl-font-body);color:var(--rl-ink);font-synthesis:none;
+  background:radial-gradient(ellipse at 84% 0%,var(--rl-plum-800) 0%,var(--rl-canvas) 42%) fixed}
+*{box-sizing:border-box}
+html{scroll-padding-top:110px;scrollbar-color:var(--rl-plum-500) var(--rl-surface-sunken);min-height:100%}
+body{margin:0;line-height:1.45;min-height:100vh;background:radial-gradient(ellipse at 90% -20%,var(--rl-plum-800) 0,transparent 44%),var(--rl-canvas);background-attachment:fixed}
+
+/* Type scale */
+h1{font-size:38px;font-weight:400;margin:0;line-height:1.15}
+h2{font-weight:400;font-size:24px;margin:14px 0}
+.detail p,li{line-height:1.7;color:var(--rl-ink-muted)}
+a{color:var(--rl-gold)}
+a:hover{color:var(--rl-gold-bright)}
+
+/* Controls */
+button,input,select,textarea{font:inherit;transition:border-color 120ms ease,background-color 120ms ease}
+button{cursor:pointer;color:inherit;background:var(--rl-surface-raised);border:1px solid var(--rl-border-strong);border-radius:7px;padding:11px 16px;min-height:38px}
+button:hover{border-color:var(--rl-rose-bright)}
+button:hover:not(:disabled){border-color:var(--rl-rose);background-color:var(--rl-plum-600)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{display:block;width:100%;background:var(--rl-surface-sunken);color:var(--rl-ink);border:1px solid var(--rl-border-strong);border-radius:6px;padding:12px;margin:10px 0 20px}
+details{padding:15px 0;border-top:1px solid var(--rl-border)}
+summary{cursor:pointer}
+
+/* Focus ring: one visible treatment for every interactive element */
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:2px solid var(--rl-focus);outline-offset:3px}
+/* Headings take focus only programmatically (after a palette jump): no ring for a mouse user. */
+h1[tabindex="-1"]:focus:not(:focus-visible){outline:none}

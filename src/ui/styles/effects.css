@@ -1,0 +1,258 @@
+/* Effects: atmosphere layer, keyframes, motion levels, idle pause, the quiet reader
+   and forced-colours fallbacks. The only sheet allowed to use !important.
+   Selector forms are contractual (checked statically):
+   ambient    -> html[data-effects="full"]
+   transition -> html:is([data-effects="subtle"],[data-effects="full"])
+   kill switch-> html[data-effects="off"] */
+
+/* Background mist */
+body::before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;opacity:.14;background:radial-gradient(ellipse 40% 35% at 65% 10%,rgb(from var(--rl-rose) r g b / .28),transparent 70%),radial-gradient(ellipse 40% 38% at 30% 80%,rgb(from var(--rl-plum-400) r g b / .2),transparent 70%);transform:translate3d(0,0,0)}
+html[data-effects="full"] body::before{animation:v5MistDrift 34s ease-in-out infinite alternate}
+
+/* Transitions and reactive motion (Subtle and Full) */
+/* Fill "backwards" only: a held transform would make .v5-content the containing block of the fixed reader. */
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-page-enter{animation:v5Enter .3s cubic-bezier(.19,.75,.23,1) backwards}
+html:is([data-effects="subtle"],[data-effects="full"]) nav button:hover{transform:translateX(3px)}
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-content .detail{transition:border-color .18s,box-shadow .22s,transform .22s}
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-content .detail:hover{border-color:var(--rl-border-strong);box-shadow:0 14px 35px rgb(from var(--rl-black) r g b / .19)}
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-chapter-mark{animation:v5Glyph .8s ease-out both}
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-roll20-empty .v5-table-rune{animation:v5Glyph .9s ease-out both}
+html:is([data-effects="subtle"],[data-effects="full"]) .sheet-drawer{animation:v5Drawer .22s ease-out both}
+@keyframes v5MistDrift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,1.5%,0)}}
+@keyframes v5Enter{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes v5Glyph{from{opacity:0;transform:rotate(-13deg) scale(.75)}to{opacity:.75;transform:rotate(0) scale(1)}}
+@keyframes v5Drawer{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+/* Kill switch */
+html[data-effects="off"] *,html[data-effects="off"] *::before,html[data-effects="off"] *::after{animation:none!important;transition:none!important}
+html[data-effects="off"] body::before{opacity:.06}
+html[data-effects="off"] .v5-reading-body p{opacity:1}
+
+/* Reader: fades in, then stays a quiet room */
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-reading-room{animation:v5ReaderIn .45s ease-out both}
+@keyframes v5ReaderIn{from{opacity:0}to{opacity:1}}
+body.v5-reader-open::before{animation:none!important;opacity:0}
+body.v5-reader-open{overflow:hidden}
+
+/* ----- Animated atmosphere layer (Full only) ----- */
+.v5-atmosphere{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;display:none}
+html[data-effects="full"] .v5-atmosphere{display:block}
+.v5-fog{position:absolute;left:-20%;width:140%;height:42vh;bottom:-8vh;opacity:.32;will-change:transform;
+  background:radial-gradient(ellipse 30% 55% at 20% 70%,rgb(from var(--rl-ink-muted) r g b / .22),transparent 70%),radial-gradient(ellipse 35% 50% at 60% 80%,rgb(from var(--rl-plum-400) r g b / .18),transparent 70%),radial-gradient(ellipse 25% 45% at 90% 75%,rgb(from var(--rl-ink-muted) r g b / .2),transparent 70%)}
+.v5-fog.b{opacity:.22;bottom:-14vh;height:36vh;filter:blur(2px)}
+html[data-effects="full"] .v5-fog.a{animation:v5Fog 46s linear infinite alternate}
+html[data-effects="full"] .v5-fog.b{animation:v5Fog 63s linear infinite alternate-reverse}
+@keyframes v5Fog{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,-2%,0)}}
+.v5-ember{position:absolute;bottom:-12px;width:3px;height:3px;border-radius:50%;background:radial-gradient(circle,var(--rl-flame),var(--rl-ember) 55%,transparent 70%);opacity:0;will-change:transform,opacity}
+html[data-effects="full"] .v5-ember{animation:v5Ember var(--d,14s) linear infinite;animation-delay:var(--delay,0s)}
+@keyframes v5Ember{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.85}70%{opacity:.5}100%{transform:translate3d(var(--x,30px),-78vh,0);opacity:0}}
+.v5-bat{position:absolute;top:34px;left:-60px;width:34px;height:16px;color:var(--rl-plum-950);opacity:0;will-change:transform,opacity;filter:drop-shadow(0 0 4px rgb(from var(--rl-blood-bright) r g b / .35))}
+html[data-effects="full"] .v5-bat{animation:v5Bat 70s linear infinite;animation-delay:12s}
+@keyframes v5Bat{0%,86%{transform:translate3d(0,0,0) scale(.9);opacity:0}87%{opacity:.85}90%{transform:translate3d(30vw,22px,0) scale(1)}94%{transform:translate3d(65vw,-6px,0) scale(.85)}97%{opacity:.75}100%{transform:translate3d(105vw,10px,0) scale(.7);opacity:0}}
+html[data-effects="full"] .v5-bat path{animation:v5Flap .22s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes v5Flap{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
+.v5-atmosphere.back{z-index:0}
+.v5-atmosphere.front{z-index:20}
+
+/* Candle flicker on the brand and the active tab's flame. The brand glow is a pseudo-element
+   behind the crest, so the flicker is opacity only (no animated filter). */
+.brand::before{content:"";position:absolute;left:-4px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgb(from var(--rl-ember) r g b / .42),rgb(from var(--rl-ember) r g b / .12) 45%,transparent 70%);opacity:0}
+.brand img{position:relative}
+html[data-effects="full"] .brand::before{opacity:.6;animation:v5Candle 3.8s ease-in-out infinite}
+html[data-effects="full"] nav .active::after{animation:v5Flame 1.6s ease-in-out infinite}
+@keyframes v5Candle{0%,100%{opacity:.6}45%{opacity:1}55%{opacity:.4}70%{opacity:.75}}
+@keyframes v5Flame{0%,100%{opacity:.9;transform:scale(1)}30%{opacity:.6;transform:scale(.85)}60%{opacity:1;transform:scale(1.1)}}
+
+/* Distant lightning over the Dashboard hero */
+.dashboard-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 50% 70% at 72% 10%,rgb(from var(--rl-violet) r g b / .55),transparent 70%);opacity:0}
+html[data-effects="full"] .dashboard-hero::before{animation:v5Lightning 41s linear infinite;animation-delay:6s}
+@keyframes v5Lightning{0%,93%,100%{opacity:0}93.4%{opacity:.75}93.8%{opacity:.1}94.3%{opacity:.55}95.2%{opacity:0}}
+
+/* Everything pauses while idle/hidden (GPU/OLED care) */
+html[data-idle] *,html[data-idle] *::before,html[data-idle] *::after{animation-play-state:paused!important}
+/* ...except one-shot entrances that carry content: they finish (under a second) even while idle, so a row
+   captured while the embedded table has focus, or the reader opened from an unfocused window, never
+   stays frozen invisible. Nothing continuous is listed here. */
+html[data-idle] :is(.v5-content.v5-page-enter,.v5-reading-room,.dashboard-feed article,.v5-capture-list li,.palette,.palette-backdrop,.sheet-drawer),
+html[data-idle] .v5-content.v5-page-enter::before{animation-play-state:running!important}
+/* ...and the finite reactive moments (each 1.8s or less) with their pseudo-elements. data-idle is set whenever
+   the window is unfocused, which is normal at the table, so a captured roll or an HP hit must still flare. */
+html[data-idle] .v5-capture-log.v5-roll-flash::before,
+html[data-idle] .hp-track:has(>.hp-fill.hp-hit),html[data-idle] .v5-sheet-hpbar.hp-hit,html[data-idle] .party-overview-bar.hp-hit,
+html[data-idle] .hp-track:has(>.hp-fill.hp-hit)::after,html[data-idle] .v5-sheet-hpbar.hp-hit::after,html[data-idle] .party-overview-bar.hp-hit::after,
+html[data-idle] .dashboard-feed article::before,html[data-idle] .v5-capture-list li:not(.v5-capture-empty)::before,
+html[data-idle] .palette-backdrop::before{animation-play-state:running!important}
+
+/* Reader is a quiet room: no atmosphere layer and no tab scene around it */
+body.v5-reader-open .v5-atmosphere{display:none!important}
+body.v5-reader-open main::before,body.v5-reader-open main::after{display:none!important}
+body.v5-reader-open main{background-image:none!important}
+/* ...and everything behind the opaque reader holds still (brand candle, active-tab flame, recording pulse).
+   The reader and its contents keep running, and so do the elements that contain it (their own opacity or
+   transform would show through the reader); only their pseudo-element layers, such as the recording pulse, pause. */
+body.v5-reader-open :is(aside,main) :not(.v5-reading-room,.v5-reading-room *,:has(.v5-reading-room)),
+body.v5-reader-open :is(aside,main) :not(.v5-reading-room,.v5-reading-room *)::before,
+body.v5-reader-open :is(aside,main) :not(.v5-reading-room,.v5-reading-room *)::after{animation-play-state:paused!important}
+
+/* Embedded Roll20 / D&D Beyond tabs: no embers or bat in front of the page around the native views */
+html:has(main[data-view="Tabletop"]) .v5-atmosphere.front,html:has(main[data-view="Connection"]) .v5-atmosphere.front{display:none!important}
+
+@media(forced-colors:active){
+  .v5-audit,.v5-recap-steps li,.v5-review-gate{border:1px solid CanvasText!important}
+  .v5-reader-progress span{background:Highlight!important}
+  .v5-atmosphere{display:none!important}
+  .v5-content .detail::after,.dashboard-panel::after{display:none}
+  main::before,main::after,.v5-content::before,.party-overview-card::before,.v5-sheet-header::before,.v5-capture-log::before,.v5-table-intro::before{display:none!important}
+  main{background-image:none!important}
+}
+
+/* Command palette entrance (Subtle and Full): the backdrop dims while a candle-gold bloom
+   swells behind the palette and settles to a faint halo. */
+.palette{position:relative}
+.palette-backdrop::before{content:"";position:absolute;left:50%;top:calc(14vh - 120px);width:min(900px,140vw);height:520px;margin-left:calc(min(900px,140vw) / -2);
+  pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgb(from var(--rl-gold) r g b / .16),rgb(from var(--rl-blood) r g b / .1) 45%,transparent 72%)}
+html:is([data-effects="subtle"],[data-effects="full"]) .palette-backdrop::before{opacity:.45}
+html:is([data-effects="subtle"],[data-effects="full"]) .palette{animation:v5PaletteIn .2s cubic-bezier(.19,.75,.23,1) both}
+html:is([data-effects="subtle"],[data-effects="full"]) .palette-backdrop{animation:v5BackdropIn .14s ease-out both}
+html:is([data-effects="subtle"],[data-effects="full"]) .palette-backdrop::before{animation:v5Bloom .55s ease-out both}
+@keyframes v5PaletteIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes v5BackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes v5Bloom{0%{opacity:0;transform:scale(.55)}45%{opacity:1;transform:scale(1.04)}100%{opacity:.45;transform:scale(1)}}
+
+/* ===== Flair: page veil, tab scenes and reactive moments =====
+   Static scene art lives in each tab sheet (Subtle and Full). Here: the shared scene layers, the only
+   animated parts (opacity/transform), and the one-shot reactive moments. */
+
+/* Page veil: content surfaces through a brief mist on every tab change (~280ms) */
+.v5-content{position:relative}
+.v5-content::before{content:"";position:absolute;inset:-14px -10px auto;height:min(100%,100vh);z-index:4;pointer-events:none;opacity:0;border-radius:var(--rl-radius-l);
+  background:radial-gradient(ellipse 70% 55% at 30% 18%,rgb(from var(--rl-ink-muted) r g b / .2),transparent 70%),
+    radial-gradient(ellipse 60% 50% at 78% 40%,rgb(from var(--rl-plum-400) r g b / .22),transparent 72%),
+    linear-gradient(180deg,rgb(from var(--rl-canvas) r g b / .72),rgb(from var(--rl-canvas) r g b / .18) 70%,transparent)}
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-content.v5-page-enter::before{animation:v5Veil .28s ease-out both}
+@keyframes v5Veil{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-10px)}}
+
+/* Scene layers: fixed, behind the page content, above main's static backdrop. Tab rules below fill
+   them; only Full animates them, and only by opacity. */
+main::before,main::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0}
+html[data-effects="off"] main::before,html[data-effects="off"] main::after{display:none}
+
+/* Bard: candlelight that breathes at Full */
+html:is([data-effects="subtle"],[data-effects="full"]) main[data-view="Bard"]::before{opacity:.7;
+  background:radial-gradient(ellipse 34% 42% at 8% 100%,rgb(from var(--rl-ember) r g b / .16),transparent 70%),
+    radial-gradient(ellipse 22% 26% at 96% 12%,rgb(from var(--rl-flame) r g b / .07),transparent 70%)}
+html[data-effects="full"] main[data-view="Bard"]::before{animation:v5Candlelight 9s ease-in-out infinite}
+@keyframes v5Candlelight{0%,100%{opacity:.7}18%{opacity:.85}24%{opacity:.62}41%{opacity:.9}58%{opacity:.7}63%{opacity:.8}82%{opacity:.6}}
+/* Recording: a slow blood-ember pulse around the workspace (a static halo at Subtle) */
+.bard-workspace{position:relative}
+.bard-workspace::before{content:"";position:absolute;inset:-12px -14px;z-index:-1;pointer-events:none;border-radius:calc(var(--rl-radius-l) + 6px);opacity:0;
+  box-shadow:inset 0 0 0 1px rgb(from var(--rl-blood-bright) r g b / .32),0 0 46px rgb(from var(--rl-blood) r g b / .3),inset 0 0 60px rgb(from var(--rl-blood) r g b / .14)}
+html:is([data-effects="subtle"],[data-effects="full"]) .bard-workspace[data-recording="1"]::before{opacity:.6}
+html[data-effects="full"] .bard-workspace[data-recording="1"]::before{animation:v5RecordPulse 4.8s ease-in-out infinite alternate}
+@keyframes v5RecordPulse{from{opacity:.3}to{opacity:1}}
+
+/* Campaign: the inkwell's edges deepen and ease at Full */
+html:is([data-effects="subtle"],[data-effects="full"]) main[data-view="Campaign"]::before{opacity:.85;
+  background:radial-gradient(ellipse 120% 95% at 50% 40%,transparent 58%,rgb(from var(--rl-black) r g b / .5) 100%)}
+html[data-effects="full"] main[data-view="Campaign"]::before{animation:v5Inkwell 16s ease-in-out infinite alternate}
+@keyframes v5Inkwell{from{opacity:.7}to{opacity:1}}
+
+/* Prep: parchment grain over the gutters (static) */
+html:is([data-effects="subtle"],[data-effects="full"]) main[data-view="Prep"]::before{opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .72 0 0 0 0 .52 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/180px 180px}
+
+/* Tabletop: the dice rune. Faint in its corner; it flares when a roll is captured. */
+.v5-capture-log,.v5-table-intro{isolation:isolate}
+.v5-capture-log::before,.v5-table-intro::before{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:0;background:var(--rl-gold);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M50 4 90 27v46L50 96 10 73V27z'/%3E%3Cpath d='M50 28 74 68H26z'/%3E%3Cpath d='M50 4v24M10 27l40 1 40-1M10 27l16 41M90 27 74 68M10 73l16-5M90 73l-16-5M26 68l24 28 24-28'/%3E%3C/svg%3E") center/contain no-repeat}
+.v5-capture-log::before{right:12px;bottom:12px;width:86px;height:86px}
+.v5-table-intro::before{right:26px;top:22px;width:120px;height:120px}
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-capture-log::before{opacity:.07}
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-table-intro::before{opacity:.06}
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-capture-log.v5-roll-flash::before{animation:v5RuneFlash 1.4s ease-out both}
+@keyframes v5RuneFlash{0%{opacity:.07;transform:scale(1) rotate(0)}22%{opacity:.6;transform:scale(1.1) rotate(-6deg)}100%{opacity:.07;transform:scale(1) rotate(0)}}
+
+/* Party: heraldic banners (static); a hover makes the cloth stir */
+.party-overview-card,.v5-sheet-header{position:relative}
+.party-overview-card::before,.v5-sheet-header::before{content:"";position:absolute;top:-1px;right:16px;width:18px;height:34px;pointer-events:none;opacity:0;transform-origin:50% 0;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+  background:linear-gradient(var(--rl-gold-dim),var(--rl-gold-dim)) top/100% 3px no-repeat,
+    linear-gradient(90deg,transparent 46%,rgb(from var(--rl-gold) r g b / .55) 46% 54%,transparent 54%) 0 8px/100% 16px no-repeat,
+    linear-gradient(180deg,var(--rl-wine-600),var(--rl-blood-deep))}
+.v5-sheet-header::before{right:22px;width:24px;height:46px}
+html:is([data-effects="subtle"],[data-effects="full"]) .party-overview-card::before,html:is([data-effects="subtle"],[data-effects="full"]) .v5-sheet-header::before{opacity:.9}
+html:is([data-effects="subtle"],[data-effects="full"]) .party-overview-card:hover::before{animation:v5BannerStir 1.4s ease-in-out both}
+@keyframes v5BannerStir{0%,100%{transform:rotate(0)}25%{transform:rotate(4deg)}55%{transform:rotate(-3deg)}80%{transform:rotate(1.5deg)}}
+
+/* ----- Reactive moments (Subtle and Full) ----- */
+/* HP bar flare on damage: the bar jolts and flashes blood-gold */
+.hp-track,.v5-sheet-hpbar,.party-overview-bar{position:relative}
+.hp-track::after,.v5-sheet-hpbar::after,.party-overview-bar::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgb(from var(--rl-blood-bright) r g b / .9),rgb(from var(--rl-flame) r g b / .85),rgb(from var(--rl-blood-bright) r g b / .6))}
+html:is([data-effects="subtle"],[data-effects="full"]) .hp-track:has(>.hp-fill.hp-hit),
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-sheet-hpbar.hp-hit,
+html:is([data-effects="subtle"],[data-effects="full"]) .party-overview-bar.hp-hit{animation:v5HpJolt .45s ease-out both}
+html:is([data-effects="subtle"],[data-effects="full"]) .hp-track:has(>.hp-fill.hp-hit)::after,
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-sheet-hpbar.hp-hit::after,
+html:is([data-effects="subtle"],[data-effects="full"]) .party-overview-bar.hp-hit::after{animation:v5HpFlare 1.1s ease-out both}
+@keyframes v5HpJolt{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(1px)}}
+@keyframes v5HpFlare{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+
+/* New feed and roll rows ember in: they rise into place while a warm edge cools */
+.dashboard-feed article,.v5-capture-list li{position:relative}
+.dashboard-feed article::before,.v5-capture-list li:not(.v5-capture-empty)::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:2px;border-radius:2px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,var(--rl-ember),var(--rl-flame),var(--rl-ember),transparent)}
+.dashboard-feed article::before{left:-12px;top:12px}
+.dashboard-feed article:first-child::before{top:0}
+html:is([data-effects="subtle"],[data-effects="full"]) .dashboard-feed article,
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-capture-list li{animation:v5EmberIn .5s cubic-bezier(.19,.75,.23,1) both}
+html:is([data-effects="subtle"],[data-effects="full"]) .dashboard-feed article::before,
+html:is([data-effects="subtle"],[data-effects="full"]) .v5-capture-list li:not(.v5-capture-empty)::before{animation:v5EmberCool 1.8s ease-out both}
+html:is([data-effects="subtle"],[data-effects="full"]) .dashboard-feed article:nth-child(2),html:is([data-effects="subtle"],[data-effects="full"]) .v5-capture-list li:nth-child(2){animation-delay:.05s}
+html:is([data-effects="subtle"],[data-effects="full"]) .dashboard-feed article:nth-child(3),html:is([data-effects="subtle"],[data-effects="full"]) .v5-capture-list li:nth-child(3){animation-delay:.1s}
+html:is([data-effects="subtle"],[data-effects="full"]) .dashboard-feed article:nth-child(n+4),html:is([data-effects="subtle"],[data-effects="full"]) .v5-capture-list li:nth-child(n+4){animation-delay:.15s}
+@keyframes v5EmberIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes v5EmberCool{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+
+/* Live session heartbeat: a halo that beats twice, then rests (the only continuous motion at Subtle) */
+.status-dot{position:relative}
+.status-dot.status-active::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgb(from var(--rl-success) r g b / .55) 30%,rgb(from var(--rl-success) r g b / .18) 55%,transparent 72%)}
+html:is([data-effects="subtle"],[data-effects="full"]) .status-dot.status-active::after{animation:v5Heartbeat 2.6s ease-out infinite}
+@keyframes v5Heartbeat{0%,100%{opacity:0}8%{opacity:.85}18%{opacity:.15}27%{opacity:.7}46%{opacity:0}}
+
+/* Primary buttons: an ember glow wells up from below on press */
+:is(.primary-action,.dashboard-actions button:first-child,.v5-recap-panel .buttons>button:first-child,.v5-ddb .buttons>button:first-child,.v5-table-intro .buttons>button:first-child){position:relative;isolation:isolate}
+:is(.primary-action,.dashboard-actions button:first-child,.v5-recap-panel .buttons>button:first-child,.v5-ddb .buttons>button:first-child,.v5-table-intro .buttons>button:first-child)::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 80% 120% at 50% 115%,rgb(from var(--rl-flame) r g b / .5),rgb(from var(--rl-ember) r g b / .25) 45%,transparent 75%)}
+html:is([data-effects="subtle"],[data-effects="full"]) :is(.primary-action,.dashboard-actions button:first-child,.v5-recap-panel .buttons>button:first-child,.v5-ddb .buttons>button:first-child,.v5-table-intro .buttons>button:first-child){transition:transform .12s ease-out,border-color 120ms ease,background-color 120ms ease}
+html:is([data-effects="subtle"],[data-effects="full"]) :is(.primary-action,.dashboard-actions button:first-child,.v5-recap-panel .buttons>button:first-child,.v5-ddb .buttons>button:first-child,.v5-table-intro .buttons>button:first-child)::after{transition:opacity .45s ease-out}
+html:is([data-effects="subtle"],[data-effects="full"]) :is(.primary-action,.dashboard-actions button:first-child,.v5-recap-panel .buttons>button:first-child,.v5-ddb .buttons>button:first-child,.v5-table-intro .buttons>button:first-child):active:not(:disabled){transform:scale(.98)}
+html:is([data-effects="subtle"],[data-effects="full"]) :is(.primary-action,.dashboard-actions button:first-child,.v5-recap-panel .buttons>button:first-child,.v5-ddb .buttons>button:first-child,.v5-table-intro .buttons>button:first-child):active:not(:disabled)::after{opacity:1;transition-duration:.06s}
+
+/* ----- OS reduced motion -----
+   The default level stays Full whatever the OS reports (effects.ts). When the GM picks Subtle and the OS asks
+   for reduced motion, the moments that move (slides, translations, rotations, scale pops) become instant;
+   opacity-only fades and flares stay. Full is left untouched. */
+@media(prefers-reduced-motion:reduce){
+  html[data-effects="subtle"] .v5-page-enter,
+  html[data-effects="subtle"] .v5-content.v5-page-enter::before,
+  html[data-effects="subtle"] .v5-chapter-mark,
+  html[data-effects="subtle"] .sheet-drawer,
+  html[data-effects="subtle"] .palette,
+  html[data-effects="subtle"] .palette-backdrop::before,
+  html[data-effects="subtle"] .v5-capture-log.v5-roll-flash::before,
+  html[data-effects="subtle"] .party-overview-card:hover::before,
+  html[data-effects="subtle"] .hp-track:has(>.hp-fill.hp-hit),
+  html[data-effects="subtle"] .v5-sheet-hpbar.hp-hit,
+  html[data-effects="subtle"] .party-overview-bar.hp-hit,
+  html[data-effects="subtle"] .dashboard-feed article,
+  html[data-effects="subtle"] .v5-capture-list li{animation:none}
+  html[data-effects="subtle"] .v5-roll20-empty .v5-table-rune{animation:none;opacity:.75}
+  html[data-effects="subtle"] nav button:hover{transform:none}
+  html[data-effects="subtle"] :is(.primary-action,.dashboard-actions button:first-child,.v5-recap-panel .buttons>button:first-child,.v5-ddb .buttons>button:first-child,.v5-table-intro .buttons>button:first-child):active:not(:disabled){transform:none}
+  html[data-effects="subtle"] nav button::before{transform:none;transition:opacity .25s}
+}

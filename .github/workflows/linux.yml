@@ -1,0 +1,81 @@
+# Linux workflow: type-check, build and test on ubuntu-24.04; on push to main (or by hand) also build the
+# .deb, run the deb gate and the packaged smokes under Xvfb. The package-and-smoke steps live in
+# linux-package.yml (a reusable workflow) so that ONE copy of them serves two callers with different token
+# permissions. The release folder and the executable name come from package.json, so nothing hard-codes them.
+#
+# Rules this file and linux-package.yml keep (tests/v5-smoke-platform.test.ts checks them):
+#   - Installers and packages are NEVER uploaded as artifacts (artifacts of a public repo are downloadable
+#     by any signed-in GitHub user, which would amount to publishing an installer).
+#   - The Chromium sandbox stays on: chrome-sandbox is made SUID root for the unpacked smoke; the smokes run
+#     as the normal runner account (Chromium refuses root unless the sandbox is disabled, which we never do).
+#   - No bot token, Discord secret or real profile is configured; every smoke uses throwaway temp folders.
+#     The only credential is the workflow's own GITHUB_TOKEN, handed to the test-kit step alone.
+#   - The packaging job (which loads the real roll20.net in its smoke) runs only on push to main or by hand.
+#   - Linux test kit: ONLY a manual run (workflow_dispatch) of main creates a DRAFT GitHub Release
+#     'linux-test-v<package.json version>' with the .deb that was just tested, SHA256SUMS, LINUX-TESTING.md
+#     and the Whisper setup script. It is the last step of the same job as the smokes, so it runs only after
+#     every check passed and ships exactly the bytes that were smoked (no rebuild). It never publishes and
+#     never touches a non-draft release.
+#
+# Why two caller jobs: GitHub job permissions cannot depend on the event, so `contents: write` (needed to
+# create the draft release) is granted only to the `test-kit` caller job, which itself runs only on
+# workflow_dispatch from main. Pushes run the identical steps with a read-only token.
+name: Linux
+
+on:
+  push:
+    branches: [main, "qa/linux-release-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Type-check
+        run: npm run check
+      # Build before test so the dist-dependent design-system tests run instead of skipping.
+      - name: Build
+        run: npm run build
+      - name: Tests
+        run: npm test
+
+  # Push to main: package and smoke with a read-only token; no release.
+  package-and-smoke:
+    name: Package and smoke
+    needs: test
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/linux-package.yml
+    with:
+      test-kit: false
+
+  # Manual run from main only: the same package-and-smoke job, then the draft test-kit release as its final
+  # step. One test-kit run at a time (a second one waits; neither is cancelled halfway through a release).
+  test-kit:
+    name: Package, smoke and draft Linux test kit
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: linux-test-kit
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    uses: ./.github/workflows/linux-package.yml
+    with:
+      test-kit: true

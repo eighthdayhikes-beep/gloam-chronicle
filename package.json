@@ -1,0 +1,149 @@
+{
+  "name": "gloam-chronicle",
+  "version": "0.1.0-alpha.5",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "build": "node scripts/build.mjs",
+    "check": "tsc",
+    "start": "npm run build && electron .",
+    "package": "npm run build && node scripts/stage-voice-runtime.mjs && electron-builder --win nsis --x64 --publish never",
+    "package:linux": "node scripts/package-linux.mjs",
+    "deb:check": "node scripts/check-deb.mjs",
+    "voice:start": "node voice/discord-bard.cjs",
+    "voice:check": "node voice/check-setup.cjs",
+    "smoke": "node scripts/smoke-v5-packaged.mjs"
+  },
+  "devDependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "@electron/fuses": "^1.8.0",
+    "@fontsource/cinzel": "^5.3.0",
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "opusscript": "^0.0.8",
+    "prism-media": "^1.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
+  },
+  "main": "dist/desktop/bootstrap.mjs",
+  "description": "Gloam Chronicle: a gothic-inspired Game Master companion for tabletop role-playing games.",
+  "author": "Gloam Chronicle contributors",
+  "desktopName": "gloam-chronicle.desktop",
+  "build": {
+    "appId": "community.gloamchronicle.app",
+    "productName": "Gloam Chronicle",
+    "afterPack": "scripts/after-pack-fuses.cjs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/desktop/**/*",
+      "dist/ui/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "voice",
+        "to": "voice",
+        "filter": [
+          "audio.cjs",
+          "diagnostics.cjs",
+          "platform-dirs.cjs",
+          "discord-bard.cjs",
+          "interaction-response.cjs",
+          "safety.cjs",
+          "transcriber.py",
+          "asr-qwen.py",
+          "requirements.txt",
+          "setup-linux.sh",
+          "vendor/**/*"
+        ]
+      },
+      {
+        "from": "resources/sample-codex.json",
+        "to": "sample-codex.json"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "shortcutName": "Gloam Chronicle",
+      "createDesktopShortcut": false,
+      "allowToChangeInstallationDirectory": true,
+      "runAfterFinish": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "gloam-chronicle",
+      "syncDesktopName": true,
+      "category": "Game",
+      "icon": "branding/linux-icons",
+      "extraResources": [
+        {
+          "from": "LICENSE",
+          "to": "licenses/Gloam-Chronicle-MIT.txt"
+        },
+        {
+          "from": "dist/ui/cinzel-OFL.txt",
+          "to": "licenses/Cinzel-OFL.txt"
+        }
+      ],
+      "synopsis": "Unofficial Game Master companion for tabletop role-playing games",
+      "description": "Gloam Chronicle: a gothic-inspired Game Master companion with session notes, GM-reviewed recaps and optional sandboxed tabletop integrations.",
+      "maintainer": "Gloam Chronicle contributors <noreply@gloam-chronicle.invalid>"
+    },
+    "deb": {
+      "packageCategory": "games",
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libgbm1",
+        "libasound2t64 | libasound2"
+      ],
+      "recommends": [
+        "python3",
+        "python3-venv",
+        "gnome-keyring | kwalletmanager"
+      ],
+      "fpm": [
+        "--conflicts",
+        "ravenloft-living-chronicle"
+      ]
+    },
+    "publish": null
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eighthdayhikes-beep/gloam-chronicle.git"
+  }
+}

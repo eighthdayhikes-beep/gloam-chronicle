@@ -1,0 +1,147 @@
+/* Party: roster, overview cards and the paper-style character sheet.
+   Panels (.party-roster, .sheet-placeholder, .sheet-reference, .empty) come from components.css. */
+.party-sheet-layout{display:grid;grid-template-columns:192px minmax(0,1fr);gap:18px;align-items:start;max-width:none}
+
+/* Roster */
+.party-roster{padding:14px;position:sticky;top:115px;max-height:calc(100vh - 135px);overflow:auto;scrollbar-width:thin}
+.party-roster h2{font-size:20px;margin:0 0 12px}
+.party-roster-list{display:grid;gap:7px}
+.party-roster-list button{display:grid;gap:4px;padding:10px;text-align:left;min-width:0;background:var(--rl-surface-sunken);border-color:var(--rl-border)}
+.party-roster-list button[aria-pressed=true]{border-color:var(--rl-rose);background:var(--rl-wine-800);box-shadow:inset 2px 0 var(--rl-gold-bright)}
+.party-roster-list strong{overflow-wrap:anywhere;font-size:.88rem}
+.party-roster-list span{color:var(--rl-ink-muted);font-size:.72rem}
+.sheet-placeholder{padding:26px;color:var(--rl-ink-muted)}
+
+/* Overview (no character selected) */
+.party-overview{min-width:0}
+.party-overview .party-overview-hint{margin:2px 0 12px;color:var(--rl-ink-muted);font-size:13px}
+.party-overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:12px}
+.party-overview-card{display:grid;gap:10px;text-align:left;padding:16px 18px;background:linear-gradient(160deg,var(--rl-plum-800),var(--rl-surface-sunken) 70%);border:1px solid var(--rl-border);border-radius:10px;min-width:0}
+.party-overview-card:hover{border-color:var(--rl-rose)}
+.party-overview-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.party-overview-top strong{font-family:var(--rl-font-read);font-weight:normal;font-size:20px;color:var(--rl-ink-warm);overflow-wrap:anywhere}
+.party-overview-top small{font-size:11px;color:var(--rl-ink-dim);white-space:nowrap}
+.party-overview-hp{font-size:13px;color:var(--rl-ink-muted)}.party-overview-hp b{font-size:26px;color:var(--rl-ink)}.party-overview-hp em{font-style:normal;color:var(--rl-mist);margin-left:6px}
+.party-overview-bar{display:block;height:6px;border-radius:3px;background:var(--rl-plum-700);overflow:hidden}
+.party-overview-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rl-success-dim),var(--rl-success))}
+.party-overview-bar.mid i{background:linear-gradient(90deg,var(--rl-amber),var(--rl-gold))}
+.party-overview-bar.low i{background:linear-gradient(90deg,var(--rl-danger-mid),var(--rl-blood-bright))}
+.party-overview-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--rl-ink-dim)}.party-overview-stats b{color:var(--rl-ink-warm)}
+.party-overview-abilities{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;border-top:1px solid var(--rl-plum-600);padding-top:10px}
+.party-overview-abilities>span{display:grid;justify-items:center;gap:1px;background:var(--rl-canvas);border:1px solid var(--rl-surface-raised);border-radius:6px;padding:5px 2px}
+.party-overview-abilities small{font-size:9px;letter-spacing:.12em;color:var(--rl-ink-faint)}
+.party-overview-abilities b{font-size:16px;color:var(--rl-ink-warm);font-weight:600}
+.party-overview-abilities em{font-style:normal;font-size:11px;color:var(--rl-ink-dim)}
+
+/* Character sheet */
+.character-sheet,.v5-sheet{min-width:0;display:grid;gap:14px}
+.character-sheet h3{font-family:var(--rl-font-read);font-weight:400;font-size:22px;margin:0}
+.v5-sheet-header{display:grid;grid-template-columns:minmax(240px,1fr) minmax(220px,320px);gap:16px;align-items:center;padding:18px 22px;border:1px solid var(--rl-border-strong);border-radius:10px;
+  background:linear-gradient(135deg,var(--rl-plum-800),var(--rl-surface-sunken) 60%),var(--rl-surface-sunken);box-shadow:inset 0 0 0 1px rgb(from var(--rl-gold) r g b / .08)}
+/* Spacing it used to inherit from the old global header rule (the shell now styles only .workspace-header) */
+.v5-sheet-header{margin-bottom:22px}
+@media(max-width:760px){.v5-sheet-header{margin-bottom:12px}}
+.v5-sheet-identity h2{margin:0;font-size:clamp(26px,2.4vw,38px);font-variant:small-caps;letter-spacing:.03em;color:var(--rl-ink-warm)}
+.v5-sheet-identity p{margin:4px 0 0;color:var(--rl-ink-dim);font-size:13px}
+.v5-sheet-label{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rl-gold)}
+.v5-sheet-hp strong{font-size:34px;color:var(--rl-ink);font-variant-numeric:tabular-nums}.v5-sheet-hp small{font-size:16px;color:var(--rl-ink-dim)}.v5-sheet-hp em{font-style:normal;font-size:14px;color:var(--rl-mist);margin-left:6px}
+.v5-sheet-hpbar{display:block;height:8px;border-radius:4px;background:var(--rl-plum-700);overflow:hidden;margin-top:6px}
+.v5-sheet-hpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rl-success-dim),var(--rl-success))}
+.v5-sheet-hp.mid .v5-sheet-hpbar i{background:linear-gradient(90deg,var(--rl-amber),var(--rl-gold))}.v5-sheet-hp.low .v5-sheet-hpbar i{background:linear-gradient(90deg,var(--rl-danger-mid),var(--rl-blood-bright))}
+.v5-sheet-vitals{display:flex;gap:10px;margin:0;grid-column:1 / -1;flex-wrap:wrap}
+.v5-sheet-vitals>div{min-width:84px;text-align:center;padding:8px 10px;border:1px solid var(--rl-border);border-radius:8px;background:var(--rl-canvas)}
+.v5-sheet-vitals dt{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--rl-ink-faint)}
+.v5-sheet-vitals dd{margin:4px 0 0;font-size:24px;color:var(--rl-ink-warm);font-variant-numeric:tabular-nums}
+.v5-sheet-vitals .v5-shield{border-radius:8px 8px 40px 40px;border-color:var(--rl-amber-line)}
+.v5-sheet-body{position:relative;display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:14px;align-items:start}
+.v5-sheet-left{display:grid;gap:12px}
+.v5-sheet-abilities{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.v5-ability{display:grid;justify-items:center;gap:2px;padding:10px 4px 8px;border:1px solid var(--rl-border);border-radius:10px 10px 18px 18px;background:var(--rl-surface-sunken)}
+.v5-ability h4{margin:0;font-size:10px;letter-spacing:.16em;color:var(--rl-gold)}.v5-ability abbr{text-decoration:none}
+.v5-ability strong{font-size:26px;color:var(--rl-ink);font-variant-numeric:tabular-nums}
+.v5-ability span{min-width:34px;text-align:center;font-size:12px;color:var(--rl-ink-soft);border:1px solid var(--rl-border-strong);border-radius:999px;padding:1px 8px;background:var(--rl-surface)}
+.v5-sheet-box{border:1px solid var(--rl-border);border-radius:10px;background:var(--rl-canvas);padding:10px 12px}
+.v5-sheet-box h3{margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rl-gold);font-family:inherit}
+.v5-check-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.v5-check-list li{display:grid;grid-template-columns:14px 34px 1fr auto;align-items:center;gap:6px;font-size:13px;color:var(--rl-ink-soft);padding:3px 2px;border-bottom:1px solid var(--rl-surface)}
+.v5-check-list li:last-child{border-bottom:none}
+.v5-check-list small{font-size:10px;color:var(--rl-ink-faint);letter-spacing:.08em}
+.v5-check-list b{font-variant-numeric:tabular-nums;color:var(--rl-ink-warm)}
+.v5-check-list:not(.v5-skills) li{grid-template-columns:14px 1fr auto}
+.v5-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--rl-plum-450);display:inline-block}
+.v5-dot.proficient{background:var(--rl-gold);border-color:var(--rl-gold)}
+.v5-dot.expertise{background:var(--rl-blood-bright);border-color:var(--rl-caution);box-shadow:0 0 0 2px var(--rl-wine-900),0 0 0 3px var(--rl-gold)}
+.v5-dot.half{background:linear-gradient(90deg,var(--rl-gold) 50%,transparent 50%);border-color:var(--rl-gold)}
+.v5-passives{margin:0;display:grid;gap:4px}.v5-passives div{display:flex;justify-content:space-between;font-size:13px}.v5-passives dt{color:var(--rl-ink-dim)}.v5-passives dd{margin:0;color:var(--rl-ink-warm)}
+
+/* Sheet reference: tabs, filter, cards and the detail drawer */
+.sheet-reference{padding:17px 19px}
+.v5-sheet-main .sheet-reference{margin:0}
+.sheet-reference-controls{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rl-border);padding-bottom:12px}
+.sheet-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.sheet-tabs button{padding:7px 9px;font-size:.79rem;min-height:35px}
+.sheet-tabs button[aria-pressed=true]{background:var(--rl-wine-800);border-color:var(--rl-rose)}
+.sheet-tabs button small{margin-left:6px;font-size:10px;color:var(--rl-gold)}
+.sheet-filter{display:grid;gap:4px;color:var(--rl-ink-muted);font-size:.75rem;min-width:0}
+.sheet-filter input{margin:0;padding:7px 9px;font-size:.8rem;min-width:0}
+.sheet-reference-body{margin-top:15px}
+.sheet-section-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:10px}
+.sheet-section-heading span,.sheet-quiet{color:var(--rl-ink-muted);font-size:.82rem}
+.sheet-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.sheet-card{display:grid;gap:6px;text-align:left;padding:12px 14px;border:1px solid var(--rl-border);border-radius:8px;background:linear-gradient(160deg,var(--rl-surface),var(--rl-surface-sunken));min-width:0}
+.sheet-card:hover,.sheet-card:focus-visible{border-color:var(--rl-rose)}
+.sheet-card strong{font-family:var(--rl-font-read);font-weight:normal;font-size:17px;color:var(--rl-ink-warm)}
+.sheet-card span{font-size:12.5px;line-height:1.5;color:var(--rl-ink-dim);overflow-wrap:anywhere}
+.sheet-card em{font-style:normal;font-size:11px;color:var(--rl-gold);letter-spacing:.06em}
+.sheet-drawer{position:fixed;top:110px;right:24px;bottom:24px;width:min(460px,calc(100vw - 48px));z-index:30;overflow:auto;padding:16px 20px;border:1px solid var(--rl-amber-line);border-radius:12px;
+  background:linear-gradient(180deg,var(--rl-surface),var(--rl-canvas));box-shadow:0 20px 60px rgb(from var(--rl-black) r g b / .6)}
+.sheet-drawer-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rl-gold)}
+.sheet-drawer-head button{padding:4px 10px}
+.sheet-drawer h3{font-family:var(--rl-font-read);font-size:24px;font-variant:small-caps;color:var(--rl-ink-warm);margin:8px 0 10px}
+.sheet-drawer p{white-space:pre-wrap;line-height:1.7;color:var(--rl-ink-soft);font-size:14px}
+
+/* Row-level sheet sections (structured D&D Beyond reader) */
+.v5-subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}.v5-subtabs button{font-size:12px;padding:5px 10px}
+.v5-subtabs button[aria-pressed=true]{background:var(--rl-wine-800);border-color:var(--rl-rose)}
+.v5-rows-title{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-family:var(--rl-font-read);font-weight:normal;font-size:17px;font-variant:small-caps;color:var(--rl-ink-soft)}
+.v5-rows-title small{font-family:inherit;font-variant:normal;font-size:11px;color:var(--rl-ink-faint)}
+.v5-rows{display:grid;border:1px solid var(--rl-plum-600);border-radius:8px;overflow:hidden}
+.v5-row{display:grid;grid-template-columns:minmax(160px,2.2fr) .8fr .8fr .7fr 1.2fr 1.6fr;gap:10px;align-items:center;text-align:left;padding:8px 12px;
+  border:none;border-bottom:1px solid var(--rl-plum-700);border-radius:0;background:var(--rl-surface-sunken);font-size:13px;color:var(--rl-ink-soft);min-width:0}
+.v5-rows .v5-row:not(.v5-row-head):hover,.v5-rows .v5-row:focus-visible{background:var(--rl-plum-800)}
+.v5-row:last-child{border-bottom:none}
+.v5-row-head{background:var(--rl-surface);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--rl-gold);padding:6px 12px}
+.v5-row span{min-width:0;overflow-wrap:anywhere}
+.v5-row b{display:inline;color:var(--rl-ink-warm);font-weight:600}.v5-row small{display:block;font-size:11px;color:var(--rl-ink-faint)}
+.v5-row b+small,.v5-row .v5-tag+small{display:block}
+.v5-row .v5-num{font-variant-numeric:tabular-nums;color:var(--rl-ink-warm)}
+.v5-row .v5-muted{font-size:12px;color:var(--rl-ink-faint)}
+.v5-rows:has(.v5-row-inv) .v5-row{grid-template-columns:minmax(160px,2.4fr) .5fr .7fr .7fr 2fr}
+.v5-level+.v5-level{margin-top:6px}
+.v5-tag{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--rl-amber-line);border-radius:4px;font-style:normal;font-size:10px;color:var(--rl-caution)}
+.v5-pips{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.v5-pips i{width:11px;height:11px;border-radius:50%;border:1px solid var(--rl-gold)}
+.v5-pips i.free{background:radial-gradient(circle at 40% 35%,var(--rl-caution),var(--rl-gold-muted))}
+.v5-pips i.used{background:transparent;opacity:.5}
+.v5-uses{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--rl-caution)}.v5-uses small{color:var(--rl-ink-faint)}
+.v5-casting{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.v5-casting span{padding:4px 10px;border:1px solid var(--rl-border);border-radius:999px;background:var(--rl-surface-sunken);font-size:12px;color:var(--rl-ink-soft)}
+.v5-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--rl-ink-dim);margin:2px 0 4px}.v5-toggle input{width:15px;margin:0}
+.sheet-reference .v5-basic{font-size:12.5px;color:var(--rl-ink-dim);margin-top:12px}
+
+@media(max-width:1100px){
+  .v5-sheet-body{grid-template-columns:1fr}
+  .v5-row,.v5-rows:has(.v5-row-inv) .v5-row{grid-template-columns:1fr 1fr 1fr}.v5-row-head{display:none}.v5-row .v5-muted{grid-column:1/-1}
+}
+@media(max-width:1080px){
+  .party-sheet-layout{grid-template-columns:minmax(0,1fr)}
+  .party-roster{position:static;max-height:none}
+  .party-roster-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+}
+@media(min-width:1800px){.v5-sheet-header{grid-template-columns:minmax(260px,1fr) minmax(240px,340px) auto}.v5-sheet-vitals{grid-column:auto}}
+
+/* Scene: a wine-red hall glow behind the banners (static; the banners are in effects.css) */
+html:is([data-effects="subtle"],[data-effects="full"]) main[data-view="Party"]{background:radial-gradient(ellipse 55% 360px at 50% 0,rgb(from var(--rl-wine-600) r g b / .12),transparent 72%) no-repeat}
+/* Room for the heraldic banner hanging at the top-right of each card and of the sheet header */
+.party-overview-top{padding-right:30px}
+.v5-sheet-header{padding-right:60px}

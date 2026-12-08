@@ -1,0 +1,90 @@
+/* Shared components. Each rule targets a selector list of existing class names;
+   later tasks add their classes to these lists instead of restyling. */
+
+/* Display headings */
+h1,h2,.brand{font-family:var(--rl-font-display)}
+.detail>h2,.dashboard-panel h2,.v5-section-heading h2,.panel-heading h2{font-variant:small-caps;letter-spacing:.04em;text-shadow:0 1px 0 var(--rl-black),0 0 18px rgb(from var(--rl-blood) r g b / .18)}
+
+/* Panel */
+.detail,.empty,.dashboard-panel,.metric,.codex-results,.codex-detail,.party-roster,.sheet-placeholder,.v5-capture-log,.v5-ddb-side,.event,
+.activity-card,.sheet-reference{
+  background:var(--rl-surface);border:1px solid var(--rl-border);border-radius:var(--rl-radius-m);box-shadow:var(--rl-shadow-1)}
+.detail,.empty{padding:24px;margin-top:25px}
+.empty{padding:50px}
+.v5-content .detail{box-shadow:var(--rl-shadow-2)}
+main>.detail{max-width:none}
+.detail>p{max-width:120ch}
+/* Filigree corners on panels (static, no images) */
+.v5-content .detail,.dashboard-panel,.v5-capture-log,.v5-ddb-side{position:relative}
+.v5-content .detail::after,.dashboard-panel::after{content:"";position:absolute;inset:6px;pointer-events:none;border-radius:6px;
+  background:
+   linear-gradient(var(--rl-gold-dim),var(--rl-gold-dim)) top left/18px 1px no-repeat,
+   linear-gradient(var(--rl-gold-dim),var(--rl-gold-dim)) top left/1px 18px no-repeat,
+   linear-gradient(var(--rl-gold-dim),var(--rl-gold-dim)) bottom right/18px 1px no-repeat,
+   linear-gradient(var(--rl-gold-dim),var(--rl-gold-dim)) bottom right/1px 18px no-repeat;opacity:.55}
+
+/* Panel heading row (title + quiet action) */
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.panel-heading h2{margin:0;font-size:var(--rl-text-xl)}
+.panel-heading button{background:transparent;border:1px solid var(--rl-border-strong);padding:7px 10px;font-size:var(--rl-text-xs);white-space:nowrap;color:var(--rl-gold-bright)}
+
+/* Labels */
+.eyebrow,.level{font-size:11px;letter-spacing:2px;color:var(--rl-gold-bright)}
+
+/* Buttons */
+.buttons{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.primary-action,.dashboard-actions button:first-child,.v5-recap-panel .buttons>button:first-child,.v5-ddb .buttons>button:first-child,.v5-table-intro .buttons>button:first-child{
+  background:linear-gradient(180deg,var(--rl-blood-mid),var(--rl-blood-deep));border-color:var(--rl-blood-bright);color:var(--rl-ink-bright)}
+.v5-danger-outline{border-color:var(--rl-wine-600);background:var(--rl-wine-900);color:var(--rl-danger-pale)}
+
+/* Fields */
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:var(--rl-surface-sunken);border:1px solid var(--rl-border-strong);color:var(--rl-ink);border-radius:6px}
+
+/* Event card */
+.event{padding:18px;margin:12px 0;border-radius:7px}
+.event>div{display:flex;justify-content:space-between}
+.event span{font-size:var(--rl-text-xs);color:var(--rl-ink-faint)}
+.event p{line-height:1.6}
+
+/* Status messages */
+.notice,.error{padding:12px;border-radius:var(--rl-radius-m);border:1px solid rgb(from var(--rl-white) r g b / .125);overflow-wrap:anywhere}
+.notice{background:var(--rl-success-deep)}
+.error{background:var(--rl-danger-deep)}
+/* The header's live region stays mounted; with no message it takes no space. */
+.notice.notice-idle{padding:0;margin:0;border:0;background:none}
+
+/* Misc shared bits */
+.evidence{white-space:pre-wrap;font-size:14px}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:20px 0}
+.field-grid div{background:var(--rl-surface-sunken);padding:12px}
+.field-grid span{display:block;font-size:var(--rl-text-xs);color:var(--rl-ink-faint)}
+.field-grid b{display:block;margin-top:5px}
+.v5-eyebrow{color:var(--rl-gold);letter-spacing:.18em;font-size:10px;font-weight:650;text-transform:uppercase}
+.v5-chapter-mark{font-family:var(--rl-font-read);font-size:28px;color:var(--rl-gold-muted);opacity:.75}
+.v5-section-heading{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.v5-section-heading h2{color:var(--rl-ink-warm);font-size:clamp(25px,3vw,33px);margin:7px 0 12px}
+.v5-link-button{background:transparent;border:none;padding:0;color:var(--rl-gold);text-decoration:underline;font-size:inherit}
+
+/* Side log: the captured-rolls list (Tabletop) and watched-characters list (Connection) */
+.v5-capture-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v5-capture-head h3{margin:0;font-family:var(--rl-font-read);font-weight:normal;font-size:19px;color:var(--rl-ink-soft)}
+.v5-capture-list{list-style:none;margin:0;padding:0 2px 0 0;overflow-y:auto;flex:1;display:grid;align-content:start;gap:8px}
+.v5-capture-list li{background:var(--rl-surface-sunken);border:1px solid var(--rl-plum-600);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;color:var(--rl-ink-soft)}
+.v5-capture-list li>div{display:flex;justify-content:space-between;gap:8px}
+.v5-capture-list time{font-size:11px;color:var(--rl-ink-faint);font-variant-numeric:tabular-nums}
+.v5-capture-summary{display:block;color:var(--rl-ink-dim);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.v5-capture-list li p{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0;font-size:12px;color:var(--rl-ink-dim)}
+.v5-capture-list li b{color:var(--rl-ink-warm)}
+.v5-capture-list .v5-capture-empty{font-style:italic;color:var(--rl-ink-faint);background:transparent;border-style:dashed}
+/* Quiet note under a control (Tabletop, Connection, Bard, recap). Its specificity beats .detail p and
+   .bard-workspace .detail>p (0,2,1) and .v5-session-library>p wherever the note sits. */
+.v5-content .detail .v5-capture-note{font-size:11px;color:var(--rl-ink-faint);margin:0 0 8px;line-height:1.4}
+/* Empty embedded view (Roll20 table, D&D Beyond sheets) */
+.v5-roll20-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;height:100%;padding:24px}
+.v5-roll20-empty h3{font-family:var(--rl-font-read);font-weight:normal;font-size:26px;color:var(--rl-gold-bright);margin:8px 0}
+.v5-roll20-empty p{max-width:460px}
+.v5-table-rune{font-size:66px;color:var(--rl-plum-500);text-shadow:0 0 24px rgb(from var(--rl-wine-600) r g b / .4)}
+/* Sign-in caution under an embedded view (Tabletop, Connection); p.x beats .detail p by source order */
+p.v5-roll20-warning{font-size:12px;color:var(--rl-ink-dim)}
+
+@media(max-width:760px){.panel-heading{flex-wrap:wrap}}

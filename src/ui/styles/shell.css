@@ -1,0 +1,156 @@
+/* Shell: grouped sidebar (collapsible to an icon rail), the slim sticky header and its status strip.
+   Layout ladder: >=1100px full sidebar (or the rail by choice); 761-1099px forced rail; <=760px the
+   sidebar stacks above the page as an icon bar. The <=760px block is last so nothing later undoes it. */
+:root{--shell-sidebar:236px;--shell-rail:72px}
+:root:has(aside.rail){--shell-sidebar:var(--shell-rail)}
+/* (the stacked layout below restates the variable with matching specificity) */
+
+/* ----- Sidebar ----- */
+aside{position:fixed;inset:0 auto 0 0;z-index:3;width:var(--shell-sidebar);display:flex;flex-direction:column;
+  padding:24px 14px 18px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+  border-right:1px solid var(--rl-plum-600);
+  background:linear-gradient(180deg,var(--rl-surface-sunken) 0%,var(--rl-canvas) 38%,var(--rl-plum-950) 100%);
+  box-shadow:inset -1px 0 0 var(--rl-surface-raised)}
+/* Stained-glass glow at the top of the sidebar */
+aside::before{content:"";position:absolute;inset:0 0 auto 0;height:220px;pointer-events:none;
+  background:radial-gradient(ellipse 120% 80% at 30% 0%,rgb(from var(--rl-blood) r g b / .28),transparent 70%)}
+
+.brand{position:relative;display:flex;align-items:center;gap:11px;padding:0 6px;min-height:40px}
+.brand img{flex:none;width:34px;height:34px;object-fit:contain}
+.brand-text{display:block;font-family:var(--rl-font-display);font-size:20px;letter-spacing:.04em;color:var(--rl-ink-warm);line-height:1.1;white-space:nowrap}
+.brand .v5-brand-note{display:block;margin-top:5px;font-family:var(--rl-font-body);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--rl-gold-muted)}
+
+nav{position:relative;flex:1;display:grid;align-content:start;gap:18px;margin-top:30px}
+.nav-group{display:grid;gap:3px}
+.nav-group-label{margin:0 0 4px;padding:0 12px;font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rl-gold-dim)}
+nav button{position:relative;display:flex;align-items:center;gap:12px;min-height:40px;padding:8px 12px;overflow:hidden;
+  text-align:left;letter-spacing:.03em;color:var(--rl-ink-muted);background:transparent;border-color:transparent;
+  transition:background 180ms ease,border-color 180ms ease,color 180ms ease,transform 180ms ease}
+nav button:hover,nav button:hover:not(:disabled){background:var(--rl-plum-700);border-color:transparent;color:var(--rl-ink)}
+.nav-glyph{flex:none;color:var(--rl-plum-400);transition:color 180ms ease}
+nav button:hover .nav-glyph{color:var(--rl-gold-muted)}
+.nav-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Candle-lit gold edge */
+nav button::before{content:"";position:absolute;left:0;top:15%;bottom:15%;width:2px;background:var(--rl-gold);opacity:0;transform:scaleY(.3);transition:transform .25s ease,opacity .25s}
+nav button.active::before,nav button:hover::before{opacity:.8;transform:scaleY(1)}
+/* The active tab also wins over the generic button hover. */
+nav button.active,nav button.active:hover{background:linear-gradient(90deg,var(--rl-wine-700),var(--rl-wine-900));border-color:var(--rl-danger-mid);color:var(--rl-ink-bright);
+  box-shadow:inset 3px 0 var(--rl-gold),0 0 18px rgb(from var(--rl-blood-bright) r g b / .18)}
+nav button.active .nav-glyph{color:var(--rl-gold-bright)}
+/* The flame */
+nav button::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
+  background:radial-gradient(circle,var(--rl-flame),var(--rl-ember) 45%,transparent 70%);opacity:0}
+nav button.active::after{opacity:.9}
+
+.rail-toggle{position:relative;align-self:flex-end;display:grid;place-items:center;width:34px;height:34px;min-height:34px;margin-top:14px;padding:0;
+  background:transparent;border-color:var(--rl-border);color:var(--rl-ink-faint)}
+.rail-toggle:hover:not(:disabled){background:var(--rl-plum-700);color:var(--rl-gold-bright)}
+.aside-bottom{position:relative;margin-top:14px;padding:14px 6px 0;border-top:1px solid var(--rl-border);font-size:12px;line-height:1.8;color:var(--rl-ink-muted)}
+
+/* ----- Main column and the slim sticky header ----- */
+main{position:relative;z-index:1;margin-left:var(--shell-sidebar);padding:0 clamp(20px,2.4vw,48px) 32px;min-width:0}
+.workspace-header{position:sticky;top:0;z-index:5;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+  min-height:57px;padding:9px 0;margin-bottom:22px;
+  background:var(--rl-surface-sunken);border-bottom:1px solid var(--rl-border);box-shadow:0 12px 22px -20px var(--rl-black)}
+/* The header's bar reaches the window edge even though main is padded */
+.workspace-header::before{content:"";position:absolute;inset:0 calc(-1 * clamp(20px,2.4vw,48px));z-index:-1;background:inherit;border-bottom:inherit}
+.workspace-header::after{content:"✠";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);font-size:13px;line-height:18px;padding:0 10px;
+  color:var(--rl-gold-dim);background:var(--rl-surface-sunken)}
+.workspace-title{display:flex;align-items:center;gap:12px;min-width:0}
+/* Engraved ornament: a small gilt lozenge on a hairline */
+.title-ornament{position:relative;flex:none;width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--rl-gold-dim))}
+.title-ornament::after{content:"";position:absolute;right:-4px;top:-3px;width:6px;height:6px;transform:rotate(45deg);
+  border:1px solid var(--rl-gold-muted);background:var(--rl-wine-900)}
+.workspace-header h1{margin:0 0 0 4px;font-size:25px;line-height:1.15;font-variant:small-caps;letter-spacing:.06em;color:var(--rl-ink-warm);white-space:nowrap;
+  text-shadow:0 -1px 0 var(--rl-black),0 1px 0 rgb(from var(--rl-gold-bright) r g b / .14),0 0 24px rgb(from var(--rl-blood-bright) r g b / .2)}
+
+/* Status strip */
+.status-strip{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;flex:1 1 auto}
+.status-chip{display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border:1px solid var(--rl-border);border-radius:999px;
+  background:var(--rl-surface);font-size:var(--rl-text-xs);line-height:1.5;color:var(--rl-ink-dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.status-chip.status-active::before,.status-chip.status-caution::before{content:"";width:6px;height:6px;border-radius:50%}
+.status-chip.status-active{border-color:var(--rl-success-line);color:var(--rl-success-bright)}
+.status-chip.status-active::before{background:var(--rl-success);box-shadow:0 0 6px rgb(from var(--rl-success) r g b / .6)}
+.status-chip.status-caution{border-color:var(--rl-amber-line);background:var(--rl-amber-deep);color:var(--rl-caution)}
+.status-chip.status-caution::before{background:var(--rl-caution)}
+.status-chip.status-checking{color:var(--rl-ink-faint);border-style:dashed}
+
+/* Header actions: palette, effects, backup */
+.v5-header-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.v5-header-actions>button,.v5-effects-control button{min-height:32px;padding:6px 12px;font-size:12px;white-space:nowrap}
+.v5-header-actions>button{background:var(--rl-surface)}
+.palette-button{color:var(--rl-ink-dim)}
+.v5-effects-control{display:inline-flex;gap:0}
+.v5-effects-control button{border-color:var(--rl-plum-500);background:var(--rl-surface);color:var(--rl-gold-bright);border-radius:0}
+.v5-effects-control button:first-child{border-radius:6px 0 0 6px}
+.v5-effects-control button:last-child{border-radius:0 6px 6px 0}
+.v5-effects-control button[aria-pressed=true]{background:linear-gradient(180deg,var(--rl-wine-700),var(--rl-wine-900));border-color:var(--rl-blood-bright);
+  color:var(--rl-ink-bright);box-shadow:0 0 14px rgb(from var(--rl-blood-bright) r g b / .35)}
+.v5-content{min-width:0}
+
+/* ----- Icon rail: by choice (aside.rail) or forced below 1100px. Labels stay in the DOM, visually hidden. ----- */
+aside.rail :is(.brand-text,.nav-group-label,.nav-label){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+aside.rail{padding-left:12px;padding-right:12px}
+aside.rail .brand{justify-content:center;padding:0}
+aside.rail nav{gap:0}
+aside.rail .nav-group+.nav-group{margin-top:10px;padding-top:10px;border-top:1px solid var(--rl-border)}
+aside.rail nav button{justify-content:center;padding:8px 0}
+aside.rail nav button::after{right:5px;top:8px;margin-top:0}
+aside.rail .rail-toggle{align-self:center}
+aside.rail .rail-glyph{transform:scaleX(-1)}
+aside.rail .aside-bottom{display:none}
+
+@media(max-width:1099px){
+  :root{--shell-sidebar:var(--shell-rail)}
+  aside :is(.brand-text,.nav-group-label,.nav-label){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  aside{padding-left:12px;padding-right:12px}
+  aside .brand{justify-content:center;padding:0}
+  nav{gap:0}
+  .nav-group+.nav-group{margin-top:10px;padding-top:10px;border-top:1px solid var(--rl-border)}
+  nav button{justify-content:center;padding:8px 0}
+  nav button::after{right:5px;top:8px;margin-top:0}
+  .rail-toggle,.aside-bottom{display:none}
+  main{padding:0 24px 28px}
+  .workspace-header::before{inset:0 -24px}
+}
+@media(max-height:650px) and (min-width:761px){
+  aside{padding-top:14px;padding-bottom:12px}
+  nav{margin-top:16px;gap:10px}
+  nav button{min-height:34px;padding-top:5px;padding-bottom:5px}
+}
+
+/* ----- Stacked layout (<=760px): the sidebar becomes an icon bar above the page ----- */
+@media(max-width:760px){
+  :root,:root:has(aside.rail){--shell-sidebar:0px}
+  aside,aside.rail{position:relative;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;overflow:visible;
+    border-right:0;border-bottom:1px solid var(--rl-border)}
+  aside::before{height:100%}
+  nav,aside.rail nav{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0}
+  .nav-group,aside.rail .nav-group{display:flex;gap:2px}
+  .nav-group+.nav-group,aside.rail .nav-group+.nav-group{margin:0;padding:0 0 0 4px;border-top:0;border-left:1px solid var(--rl-border)}
+  nav button,aside.rail nav button{width:40px;min-height:38px;padding:0}
+  nav button::after,aside.rail nav button::after{right:4px;top:5px}
+  main{margin-left:0;padding:0 14px 24px}
+  .workspace-header{padding:8px 0;margin-bottom:16px}
+  .workspace-header::before{inset:0 -14px}
+  .workspace-header h1{font-size:22px}
+  .title-ornament{display:none}
+}
+/* Very narrow windows: keep the sticky header to one short band; only the receiver chip stays. */
+@media(max-width:560px){
+  .status-strip .status-chip:not(:first-child){display:none}
+}
+
+/* ----- Command palette (Ctrl+K) ----- */
+.palette-backdrop{position:fixed;inset:0;z-index:100;display:flex;justify-content:center;align-items:flex-start;padding:14vh 16px 16px;
+  background:rgb(from var(--rl-black) r g b / .55)}
+.palette{width:min(560px,100%);max-height:min(520px,72vh);display:flex;flex-direction:column;overflow:hidden;
+  background:var(--rl-surface-raised);border:1px solid var(--rl-border-strong);border-radius:var(--rl-radius-l);box-shadow:var(--rl-shadow-2)}
+.palette .palette-input{width:100%;box-sizing:border-box;margin:0;padding:14px 16px;border:0;border-bottom:1px solid var(--rl-border);border-radius:0;
+  background:var(--rl-surface-sunken);color:var(--rl-ink);font-size:var(--rl-text-m)}
+.palette .palette-input:focus-visible{outline:2px solid var(--rl-focus);outline-offset:-2px}
+.palette-list{overflow-y:auto;padding:6px}
+.palette-group{padding:8px 10px 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rl-gold-bright)}
+.palette-option{padding:8px 10px;border-radius:var(--rl-radius-s);font-size:var(--rl-text-s);color:var(--rl-ink-soft);cursor:pointer}
+.palette-option.active{background:linear-gradient(180deg,var(--rl-wine-700),var(--rl-wine-900));color:var(--rl-ink-bright);box-shadow:inset 2px 0 0 var(--rl-blood-bright)}
+.palette-empty{margin:0;padding:14px 10px;color:var(--rl-ink-faint);font-size:var(--rl-text-s)}

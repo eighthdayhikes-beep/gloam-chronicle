@@ -1,0 +1,21 @@
+name: Feature idea
+description: Suggest something that would make Gloam Chronicle better at your table.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this help you do?
+      description: Describe the moment at the table where you wished Gloam Chronicle did this.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead? (optional)

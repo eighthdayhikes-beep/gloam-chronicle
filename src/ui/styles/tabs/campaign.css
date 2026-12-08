@@ -1,0 +1,50 @@
+/* Campaign: the private, read-only NPC and creature reference library (Codex).
+   Panels (.codex-results, .codex-detail) and fields come from components.css. */
+.codex-view{max-width:none}
+.codex-intro{border:1px solid var(--rl-border-strong);background:linear-gradient(140deg,var(--rl-plum-800),var(--rl-surface));border-radius:var(--rl-radius-l);padding:24px 29px}
+.codex-intro h2{font-size:34px;margin:8px 0}
+.codex-intro>p{line-height:1.6;color:var(--rl-ink-muted);max-width:120ch}
+.codex-counts{display:flex;flex-wrap:wrap;gap:10px;margin:17px 0}
+.codex-counts span{border:1px solid var(--rl-border-strong);background:var(--rl-surface);padding:8px 10px;border-radius:6px;font-size:12px;color:var(--rl-ink-soft)}
+.codex-intro>.codex-caution{font-size:12px;color:var(--rl-ink-dim)}
+
+.codex-layout{display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);gap:16px;margin-top:17px;align-items:start}
+.codex-results,.codex-detail{padding:20px;min-width:0}
+.codex-results label{font-size:12px;color:var(--rl-ink-muted)}
+.codex-results input{margin:10px 0 12px}
+.codex-tabs{display:flex;gap:7px}
+.codex-tabs button{flex:1;font-size:12px;padding:8px}
+.codex-tabs button.selected,.codex-result.selected{border-color:var(--rl-rose);background:var(--rl-wine-800)}
+.codex-result-count{font-size:11px;color:var(--rl-ink-dim);line-height:1.5;margin:15px 0}
+.codex-list{display:grid;gap:5px;max-height:calc(100vh - 300px);min-height:170px;overflow:auto;scrollbar-width:thin}
+.codex-result{display:grid;text-align:left;gap:5px;padding:12px;background:var(--rl-surface-sunken);border:1px solid var(--rl-border)}
+.codex-result strong{font-size:14px}
+.codex-result span{font-size:11px;color:var(--rl-ink-muted)}
+.codex-result small{font-size:10px;color:var(--rl-gold-bright)}
+
+.codex-detail{min-height:330px}
+.codex-detail h2{font-size:29px}
+.codex-detail>p{color:var(--rl-ink-soft);line-height:1.65;overflow-wrap:anywhere}
+.codex-labels{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--rl-ink-dim);margin:14px 0}
+.codex-source{background:var(--rl-surface);border-left:3px solid var(--rl-rose-dim);padding:14px 18px;margin:18px 0}
+.codex-source strong{font-size:13px;color:var(--rl-gold-bright)}
+.codex-source p{color:var(--rl-ink-muted);font-size:12px;line-height:1.45;margin:7px 0}
+.codex-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}
+.codex-stat-grid div{padding:13px;border:1px solid var(--rl-border);border-radius:7px;background:var(--rl-surface)}
+.codex-stat-grid small{display:block;color:var(--rl-ink-muted);font-size:11px}
+.codex-stat-grid strong{display:block;font-size:25px;padding-top:6px}
+.codex-detail>.codex-warning{background:var(--rl-surface-raised);border-left:3px solid var(--rl-gold-muted);padding:12px 15px;font-size:12px;color:var(--rl-ink-soft)}
+.codex-mechanics{margin-top:20px;border-top:1px solid var(--rl-border);padding-top:14px}
+.codex-mechanics h3{font-family:var(--rl-font-read);font-size:20px;font-weight:normal;margin:4px 0 12px}
+.codex-mechanics>div{padding:10px 0;border-top:1px solid var(--rl-plum-600)}
+.codex-mechanics>div:first-of-type{border:0}
+.codex-mechanics strong{font-size:13px;color:var(--rl-ink)}
+.codex-mechanics p{font-size:12px;color:var(--rl-ink-muted);line-height:1.6;margin:5px 0}
+.codex-detail>.codex-footnote{font-size:11px;border-top:1px solid var(--rl-border);margin-top:22px;padding-top:12px;color:var(--rl-ink-faint)}
+
+@media(max-width:1020px){.codex-layout{grid-template-columns:1fr}}
+@media(max-width:760px){.codex-list{max-height:290px}}
+
+/* Scene: an ink pool spreading from the top-left corner (static; the vignette is in effects.css) */
+html:is([data-effects="subtle"],[data-effects="full"]) main[data-view="Campaign"]{background:radial-gradient(ellipse 50% 420px at 0 0,rgb(from var(--rl-plum-950) r g b / .7),transparent 75%),
+  radial-gradient(ellipse 36% 300px at 100% 0,rgb(from var(--rl-plum-400) r g b / .06),transparent 72%) no-repeat}

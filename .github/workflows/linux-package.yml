@@ -1,0 +1,134 @@
+# Reusable: build the .deb, run the deb gate and the packaged smokes under Xvfb on ubuntu-24.04, and (manual
+# runs only, test-kit: true) end with a DRAFT GitHub Release of exactly the package that was tested.
+# Called only by linux.yml, which decides the token permissions: read-only for pushes, `contents: write` only
+# for the workflow_dispatch caller. This file sets no permissions of its own, so it can never raise them.
+# All rules in linux.yml's header apply here (tests/v5-smoke-platform.test.ts checks both files).
+name: Linux package and smoke
+
+on:
+  workflow_call:
+    inputs:
+      test-kit:
+        description: Publish a DRAFT Linux test-kit release after every check passed (manual runs only).
+        type: boolean
+        required: true
+
+jobs:
+  package-and-smoke:
+    name: .deb, deb gate and packaged smokes (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      # No git credentials are left in .git/config, so no build, test or smoke step can use the token.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: System packages (Xvfb, Electron runtime libraries, dpkg tools)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb xauth dpkg-dev fakeroot desktop-file-utils \
+            libnss3 libgbm1 libasound2t64 libgtk-3-0t64 libxss1 libsecret-1-0
+      - name: Install dependencies
+        run: npm ci
+      - name: Type-check, build and test
+        run: |
+          npm run check
+          npm run build
+          npm test
+      # Builds, stages the linux-x64 voice runtime (fresh npm ci in voice/, DAVE ELF binding asserted),
+      # marks voice/setup-linux.sh 0755 and writes the .deb. Never publishes.
+      - name: Package (.deb, x64)
+        run: npm run package:linux
+      - name: Locate the release folder
+        id: out
+        run: |
+          echo "dir=$(node -p "require('./package.json').build.directories.output")" >> "$GITHUB_OUTPUT"
+          echo "exe=$(node -p "require('./package.json').build.linux.executableName")" >> "$GITHUB_OUTPUT"
+      - name: deb gate (permissions, chrome-sandbox, AppArmor post-install, no node_modules in app.asar)
+        run: |
+          set -euo pipefail
+          deb=$(ls "${{ steps.out.outputs.dir }}"/*.deb | head -n 1)
+          node scripts/check-deb.mjs "$deb"
+          dpkg-deb --info "$deb"
+          dpkg-deb --contents "$deb" | grep -E 'chrome-sandbox|\.desktop$|setup-linux\.sh$'
+      # Ubuntu 24.04 restricts unprivileged user namespaces (AppArmor), so the unpacked build needs the
+      # SUID sandbox helper, exactly what the .deb post-install falls back to. Never disable the sandbox.
+      - name: Enable the SUID sandbox helper for the unpacked build
+        run: |
+          sandbox="${{ steps.out.outputs.dir }}/linux-unpacked/chrome-sandbox"
+          sudo chown root:root "$sandbox"
+          sudo chmod 4755 "$sandbox"
+      - name: Packaged smoke (Xvfb, isolated temp profile, fake HOME/XDG)
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" node scripts/smoke-v5-packaged.mjs
+      - name: Isolation-refusal smoke (Xvfb)
+        run: xvfb-run -a node scripts/smoke-v5-isolation-refusal.mjs
+      # Install the .deb and smoke the installed binary, which exercises the AppArmor userns profile
+      # instead of the SUID helper.
+      - name: Installed .deb smoke
+        run: |
+          set -euo pipefail
+          deb=$(ls "${{ steps.out.outputs.dir }}"/*.deb | head -n 1)
+          sudo apt-get install -y "./$deb"
+          product=$(node -p "require('./package.json').build.productName")
+          test "$(stat -c '%a %U' "/opt/$product/resources/voice/setup-linux.sh")" = "755 root"
+          RAVENLOFT_PACKAGED_EXE="/opt/$product/${{ steps.out.outputs.exe }}" \
+            xvfb-run -a -s "-screen 0 1920x1080x24" node scripts/smoke-v5-packaged.mjs
+      # Linux test kit. Runs only on a manual run, and only because every step above passed (same job, so the
+      # .deb is byte for byte the one that was gated and smoked). Creates a DRAFT release; never publishes.
+      # Re-running deletes the earlier DRAFT of the same name and creates it again; a non-draft release with
+      # that tag stops the step without changing anything. gh is preinstalled on the runner.
+      - name: Draft Linux test-kit release (manual runs only, draft only)
+        if: inputs.test-kit && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_DIR: ${{ steps.out.outputs.dir }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          tag="linux-test-v$version"
+          shopt -s nullglob
+          debs=("$RELEASE_DIR"/*.deb)
+          if [ "${#debs[@]}" -ne 1 ]; then echo "::error::Expected exactly one tested .deb, found ${#debs[@]}"; exit 1; fi
+          kit=$(mktemp -d)
+          cp -- "${debs[0]}" "$kit/"
+          cp -- LINUX-TESTING.md "$kit/LINUX-TESTING.md"
+          install -m 0755 -- voice/setup-linux.sh "$kit/setup-linux.sh"
+          install -m 0644 -- voice/requirements.txt "$kit/requirements.txt"
+          (cd "$kit" && sha256sum -- *.deb LINUX-TESTING.md setup-linux.sh requirements.txt > SHA256SUMS && sha256sum -c SHA256SUMS)
+          # Releases (drafts included) that already use this tag name: refuse if any is not a draft.
+          existing=$(TAG="$tag" gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.tag_name == env.TAG) | "\(.id) \(.draft)"')
+          while read -r id draft; do
+            [ -n "$id" ] || continue
+            if [ "$draft" != "true" ]; then echo "::error::A non-draft release $tag exists; it is never touched. Bump the version first."; exit 1; fi
+          done <<< "$existing"
+          while read -r id draft; do
+            [ -n "$id" ] || continue
+            # Re-check right before deleting: the release may have been published since the listing.
+            still_draft=$(gh api "repos/$GITHUB_REPOSITORY/releases/$id" --jq .draft)
+            if [ "$still_draft" != "true" ]; then echo "::error::Release $id ($tag) is no longer a draft; nothing was deleted."; exit 1; fi
+            echo "Deleting the earlier draft $tag (release id $id)"
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+          done <<< "$existing"
+          notes="$RUNNER_TEMP/test-kit-notes.md"
+          {
+            echo "Draft Linux test kit for Gloam Chronicle $version (commit $GITHUB_SHA)."
+            echo
+            echo "This is NOT a release. It is the .deb that passed the deb gate and the packaged smokes in run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+            echo
+            echo "Download every file, then check them with \`sha256sum -c SHA256SUMS\` before installing. Follow LINUX-TESTING.md."
+            echo "Not yet verified on a real Linux desktop. Use a separate test Discord bot, never a production bot token."
+          } > "$notes"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+            --title "Linux test kit $version (draft)" --notes-file "$notes" --target "$GITHUB_SHA" \
+            "$kit"/*.deb "$kit/SHA256SUMS" "$kit/LINUX-TESTING.md" "$kit/setup-linux.sh" "$kit/requirements.txt"
+          # With --paginate, --jq runs once per page, so emit one .draft per matching release (one line each)
+          # and require exactly one line, equal to true.
+          created=$(TAG="$tag" gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.tag_name == env.TAG) | .draft')
+          if [ "$created" != "true" ]; then echo "::error::Expected exactly one draft $tag, found: $created"; exit 1; fi
+          echo "Draft release $tag created (not published)."

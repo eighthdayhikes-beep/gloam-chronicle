@@ -1,0 +1,90 @@
+/* Bard: the Bard's journal, session controls, event review and the session library.
+   Panels, buttons and fields come from components.css; the player recap and reader are in reader.css,
+   which index.css imports after this sheet so its refinements of these generic rules win ties. */
+.bard-workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);align-items:start;gap:16px;max-width:none}
+.bard-workspace .detail{margin-top:16px}
+.bard-workspace .buttons{align-items:end;flex-wrap:wrap}
+.bard-workspace label{display:block;color:var(--rl-ink-muted);font-size:13px}
+.bard-workspace textarea,.bard-workspace select{width:100%;display:block;margin:10px 0 18px;padding:12px}
+.bard-workspace textarea{min-height:75px;resize:vertical}
+.bard-workspace .consent-line{display:flex;align-items:start;gap:12px;margin:16px 0}
+.bard-workspace .consent-line input{width:18px;min-width:18px;height:18px;margin:0}
+.bard-workspace .event{padding:12px 16px}
+.bard-workspace .event p{white-space:pre-wrap;overflow-wrap:anywhere}
+.bard-workspace .detail>p{line-height:1.6}
+
+.bard-workspace>.detail,.bard-controls>.detail:first-child{margin-top:0}
+.bard-recap,.bard-notice{grid-column:1/-1}
+.bard-workspace>.detail,.bard-controls>.detail{min-width:0;padding:20px}
+.bard-workspace>.v5-session-library{padding:12px 20px}
+.bard-workspace .detail>h2:first-child{margin-top:0}
+
+/* Journal */
+.bard-entries{max-height:65vh;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:5px;scrollbar-width:thin}
+.bard-entries:focus-visible{outline:2px solid var(--rl-gold-bright);outline-offset:3px}
+.bard-entries .event{margin:0 0 8px;background:var(--rl-surface-sunken);border-left:2px solid var(--rl-plum-450)}
+.bard-entries .event>div:first-child{flex-wrap:wrap;gap:4px 10px}
+.bard-entries .event>p{font-size:14px;line-height:1.7}
+.bard-entries .event .buttons button{font-size:12px;padding:7px 10px;min-height:32px}
+.bard-entries .event>.buttons{justify-content:flex-start;gap:8px}
+.bard-journal>p.eyebrow{letter-spacing:.025em;line-height:1.65;color:var(--rl-ink-muted)}
+.bard-clip{display:block;width:min(100%,420px);margin-top:12px}
+
+/* Event review desk: bounded and usable on narrow screens */
+.bard-event-review .chronicler-events{max-height:440px;overflow-y:auto;overscroll-behavior:contain;padding-right:5px}
+.bard-event-review .chronicler-events:focus-visible{outline:2px solid var(--rl-gold-bright);outline-offset:2px}
+.bard-event-review .event{background:var(--rl-surface-sunken);margin:7px 0;padding:12px}
+.bard-event-review .event>div:first-child{display:flex;flex-wrap:wrap;gap:6px 12px}
+.bard-event-review .event small{font-size:11px;color:var(--rl-ink-muted);overflow-wrap:anywhere}
+.bard-event-review .event p{font-size:13px;line-height:1.55;margin:8px 0}
+.bard-workspace .buttons label{min-width:min(100%,180px);flex:1 1 180px}
+.bard-workspace .buttons button{align-self:center}
+.bard-workspace .detail details>summary{color:var(--rl-ink);font-size:14px;letter-spacing:.03em}
+
+/* How the Bard records */
+.v5-preview-notice{border:1px solid var(--rl-plum-500);background:linear-gradient(110deg,var(--rl-plum-800),var(--rl-surface))}
+.v5-preview-notice p{margin:8px 0 0}
+
+/* Session library, archive and the delete gate */
+.v5-session-library{border-color:var(--rl-border-strong)}
+.v5-session-library details{margin-top:20px}
+.v5-archive-row{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:13px 4px;border-top:1px solid var(--rl-border)}
+.v5-archive-row span{display:block;min-width:0}
+.v5-archive-row b{display:block;font-family:var(--rl-font-read);font-size:16px}
+.v5-archive-row small{display:block;color:var(--rl-ink-dim);margin-top:4px}
+.v5-danger-button{background:var(--rl-wine-600);border-color:var(--rl-rose-dim);color:var(--rl-ink-bright)}
+.v5-delete-gate{padding:20px;border:1px solid var(--rl-rose-dim);background:rgb(from var(--rl-blood-deep) r g b / .14);border-radius:9px;margin-top:15px}
+.v5-delete-gate>p{max-width:850px}
+.v5-session-library>summary{padding:4px 0;list-style:none;cursor:pointer}
+.v5-session-library>summary::-webkit-details-marker{display:none}
+.v5-session-library>summary::after{content:"Manage ▾";font-family:var(--rl-font-body);align-self:center;color:var(--rl-gold-bright);border:1px solid var(--rl-plum-500);border-radius:6px;padding:7px 10px;font-size:11px;letter-spacing:.02em}
+.v5-session-library[open]>summary::after{content:"Close ▴"}
+.v5-session-library>summary h2{font-size:22px;margin:2px 0}
+.v5-session-library>summary .v5-chapter-mark{display:none}
+.v5-session-library>p{margin-top:18px}
+
+/* Transcript repair */
+.v5-heard-as{display:block;font-size:11px;color:var(--rl-ink-faint);font-style:italic;margin:2px 0 6px}
+.v5-name-repair{margin:8px 0}
+.v5-capture-stopped strong{display:block}
+
+@media(max-width:1100px){
+  .bard-workspace{grid-template-columns:minmax(0,1fr)}
+  .bard-entries{max-height:52vh}
+}
+@media(max-width:880px){.v5-session-library .v5-archive-row{flex-wrap:wrap}}
+@media(max-width:760px){.bard-workspace>.detail,.bard-controls>.detail{padding:16px}}
+/* Large GM screens: journal | controls | recap column when a recap exists */
+@media(min-width:1900px){
+  .bard-workspace:has(.v5-recap-panel){grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr) minmax(380px,1.1fr)}
+  .bard-workspace:has(.v5-recap-panel)>.v5-session-library{grid-column:2 / span 2}
+  .bard-workspace:has(.v5-recap-panel)>.bard-journal{grid-column:1;grid-row:2 / span 4}
+  .bard-workspace:has(.v5-recap-panel)>.bard-controls{grid-column:2;grid-row:2 / span 4}
+  .bard-workspace:has(.v5-recap-panel)>.bard-controls~.detail{grid-column:3;margin-top:0}
+  .bard-workspace>.bard-notice{grid-column:1 / -1}
+  .bard-workspace .bard-entries{max-height:calc(100vh - 340px)}
+}
+
+/* Scene: candlelight pooling at the top of the page (static; the flicker is in effects.css) */
+html:is([data-effects="subtle"],[data-effects="full"]) main[data-view="Bard"]{background:radial-gradient(ellipse 46% 380px at 100% 0,rgb(from var(--rl-ember) r g b / .1),transparent 72%),
+  radial-gradient(ellipse 30% 260px at 0 0,rgb(from var(--rl-flame) r g b / .04),transparent 70%) no-repeat}

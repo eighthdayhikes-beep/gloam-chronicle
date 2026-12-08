@@ -1,0 +1,44 @@
+/* Activity: the observation feed of rolls and sheet updates.
+   Cards are shared panels (.activity-card in components.css). */
+.activity-view{max-width:none}
+.activity-filter{display:block;color:var(--rl-ink-muted);font-size:.84rem}
+.activity-filter input{max-width:470px;margin-bottom:14px}
+.activity-card{margin:10px 0;padding:15px 18px}
+.activity-roll{border-left:3px solid var(--rl-amber);background:linear-gradient(115deg,var(--rl-plum-700),var(--rl-surface) 72%)}
+.activity-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--rl-ink-muted);font-size:.73rem}
+.activity-line time{margin-left:auto;font-variant-numeric:tabular-nums}
+.activity-source{color:var(--rl-gold-bright);font-weight:650}
+.activity-kind{padding:2px 7px;border-radius:4px;background:var(--rl-surface-raised)}
+.activity-main{margin-top:10px}
+.activity-main h2{margin:0;overflow-wrap:anywhere;font-size:1.28rem;line-height:1.25}
+.activity-actor,.activity-description,.activity-empty{color:var(--rl-ink-muted);font-size:.86rem;line-height:1.5;margin:4px 0 0}
+
+/* Roll results: each kind has its own accent */
+.activity-results{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 0}
+.activity-result{--roll-accent:var(--rl-attack);display:grid;min-width:min(100%,112px);max-width:100%;gap:3px;padding:9px 14px;border-radius:7px;background:var(--rl-surface-sunken);border:1px solid var(--rl-border);border-top:2px solid var(--roll-accent)}
+.activity-result dt{color:var(--roll-accent);font-size:.72rem;font-weight:600}
+.activity-result dd{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.activity-result strong{font-size:1.65rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.activity-roll-separator{color:var(--rl-ink-muted);font-size:.78rem;white-space:pre}
+.result-damage{--roll-accent:var(--rl-damage)}
+.result-critical,.result-combined{--roll-accent:var(--rl-critical)}
+.result-combined{background:var(--rl-surface-raised)}
+.result-healing{--roll-accent:var(--rl-success-bright)}
+.result-save{--roll-accent:var(--rl-violet)}
+.activity-damage{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;padding:0;list-style:none}
+.activity-damage li{padding:4px 9px;border:1px solid var(--rl-border);border-radius:5px;font-size:.78rem;color:var(--rl-danger-pale)}
+.activity-damage strong{font-variant-numeric:tabular-nums}
+.activity-damage small{color:var(--rl-ink-muted);font-size:inherit}
+.activity-facts{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;padding:0;list-style:none}
+.activity-facts li{padding:2px 7px;background:var(--rl-surface-raised);color:var(--rl-ink-muted);font-size:.74rem;border-radius:4px}
+.activity-description{margin-top:8px}
+.activity-evidence{padding:7px 0 0;margin-top:9px;font-size:.75rem;border-color:var(--rl-border);color:var(--rl-ink-muted)}
+.activity-evidence summary{width:fit-content}
+.activity-evidence p{margin:6px 0 0;line-height:1.55;overflow-wrap:anywhere}
+
+/* Large GM screens: cards flow into columns */
+@media(min-width:1900px){
+  .activity-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:12px;align-items:start}
+  .activity-view>.activity-filter,.activity-view>.activity-empty{grid-column:1 / -1}
+  .activity-view>.activity-card{margin:0}
+}

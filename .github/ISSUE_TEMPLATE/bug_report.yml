@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in Gloam Chronicle is broken or behaving strangely.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Please do not paste bot tokens, passwords, cookies, campaign logs,
+        transcripts, real player names or character sheets.** Describe them instead.
+        Security problems go through the Security tab, not here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Party tab
+        2. Add a sheet link
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Gloam Chronicle version
+      placeholder: 0.1.0-alpha.1
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app?
+      options:
+        - Dashboard / Prep
+        - Party (D&D Beyond sheets)
+        - Tabletop (Roll20)
+        - Bard (journal / recaps)
+        - The Bard (Discord voice)
+        - Install / build
+        - Something else
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages (optional)
+      description: Copy only the error text. Remove anything personal first.
+      render: text

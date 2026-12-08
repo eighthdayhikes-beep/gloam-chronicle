@@ -1,0 +1,78 @@
+{
+  "status": "partial-index-not-exhaustive",
+  "referencePolicy": "Sample codex for demonstration only. Every name, place and statistic here is original fiction written for Gloam Chronicle (CC0). Replace it with notes for your own campaign; stats you have not verified should stay null.",
+  "entries": [
+    {
+      "id": "count-vorlath",
+      "name": "Count Vorlath",
+      "kind": "npc",
+      "location": "Castle Duskmere",
+      "role": "Undying lord of the Greymoor valley",
+      "aliases": ["The Pale Count", "Master of Duskmere"],
+      "source": {"book": "Gloam Chronicle sample codex", "sourceStatus": "original-fiction", "review": "sample"},
+      "stat": {"ac": 16, "hp": 120, "cr": 12, "edition": "homebrew", "status": "sample-homebrew", "actionText": "Sample stat line for demonstration; not from any published book."},
+      "homebrew": [{"label": "Mist step", "sourceKind": "original", "proposal": "Once per round the Count may become mist and drift 30 feet."}]
+    },
+    {
+      "id": "lisette-marrow",
+      "name": "Lisette Marrow",
+      "kind": "npc",
+      "location": "Greymoor Village",
+      "role": "Lamplighter's daughter the Count keeps watching",
+      "aliases": ["The Lamplighter's Girl"],
+      "source": {"book": "Gloam Chronicle sample codex", "sourceStatus": "original-fiction", "review": "sample"},
+      "stat": {"status": "not-verified"},
+      "homebrew": [{"label": "Roleplay note", "sourceKind": "original", "proposal": "Brave, practical, and tired of being protected."}]
+    },
+    {
+      "id": "anton-marrow",
+      "name": "Anton Marrow",
+      "kind": "npc",
+      "location": "Greymoor Village",
+      "role": "Lisette's brother and acting village warden",
+      "source": {"book": "Gloam Chronicle sample codex", "sourceStatus": "original-fiction", "review": "sample"},
+      "stat": {"status": "reference-archetype", "actionText": "Use a generic veteran stat block."}
+    },
+    {
+      "id": "old-mother-grell",
+      "name": "Old Mother Grell",
+      "kind": "npc",
+      "location": "The Hollow Fen",
+      "role": "Fen witch who trades in names and teeth",
+      "source": {"book": "Gloam Chronicle sample codex", "sourceStatus": "original-fiction", "review": "sample"},
+      "stat": {"status": "not-verified"}
+    },
+    {
+      "id": "brother-tavros",
+      "name": "Brother Tavros",
+      "kind": "npc",
+      "location": "Mournvale",
+      "role": "Travelling toymaker with a hidden past",
+      "source": {"book": "Gloam Chronicle sample codex", "sourceStatus": "original-fiction", "review": "sample"},
+      "stat": {"status": "not-verified"}
+    },
+    {
+      "id": "grave-hound",
+      "name": "Grave Hound",
+      "kind": "creature",
+      "location": "Greymoor roads",
+      "role": "Lean black hounds that hunt by lantern-light",
+      "source": {"book": "Gloam Chronicle sample codex", "sourceStatus": "original-fiction", "review": "sample"},
+      "stat": {"ac": 13, "hp": 22, "cr": 1, "edition": "homebrew", "status": "sample-homebrew", "actionText": "Bite: +4 to hit, 2d4+2 piercing."}
+    },
+    {
+      "id": "mist-wraith",
+      "name": "Mist Wraith",
+      "kind": "creature",
+      "location": "The Grey Border",
+      "role": "Lost souls that turn travellers back toward the valley",
+      "source": {"book": "Gloam Chronicle sample codex", "sourceStatus": "original-fiction", "review": "sample"},
+      "stat": {"ac": 12, "hp": 30, "cr": 3, "edition": "homebrew", "status": "sample-homebrew", "actionText": "Chilling Touch: +5 to hit, 2d8 necrotic."}
+    }
+  ],
+  "canonRelationships": [
+    {"from": "count-vorlath", "to": "lisette-marrow", "label": "watches over (unwelcome)", "source": "sample", "visibility": "gm"},
+    {"from": "anton-marrow", "to": "lisette-marrow", "label": "sibling", "source": "sample", "visibility": "public"},
+    {"from": "old-mother-grell", "to": "count-vorlath", "label": "owes a debt to", "source": "sample", "visibility": "gm"}
+  ]
+}

@@ -1,0 +1,6 @@
+# Changes to these files need the maintainer's review.
+*                                   @eighthdayhikes-beep
+/src/desktop/*security*.ts          @eighthdayhikes-beep
+/src/desktop/v5-isolation.ts        @eighthdayhikes-beep
+/src/desktop/preload.ts             @eighthdayhikes-beep
+/voice/                             @eighthdayhikes-beep
